@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2ebd9">
+<title>AI RISZZ TOOLS — 漫画 MANGA EDITION</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#f2ebd9;--paper-dark:#e6dcc4;--card:#faf6ea;
+  --ink:#141414;--ink-soft:#3a3530;--ink-fade:#7a7268;
+  --seal:#c8102e;--seal-soft:#e8b4ba;--gold:#b8860b;
+  --green:#4a7c59;--blue:#2c4a6e;--purple:#6a3d7a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Georgia","Times New Roman",serif;font-weight:500;color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(20,20,20,.035) 1px,transparent 1px),
+    radial-gradient(ellipse at 15% 10%,rgba(200,16,46,.05),transparent 40%),
+    radial-gradient(ellipse at 85% 90%,rgba(20,20,20,.06),transparent 45%),
+    linear-gradient(180deg,#f2ebd9 0%,#ebe2ca 50%,#f2ebd9 100%);
+  background-size:7px 7px,100% 100%,100% 100%,100% 100%;
+  min-height:100vh;padding-bottom:60px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:repeating-linear-gradient(45deg,transparent 0 40px,rgba(20,20,20,.015) 40px 42px);
+  mix-blend-mode:multiply;
+}
+header{
+  background:var(--card);border-bottom:3px solid var(--ink);
+  padding:14px 18px;display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 4px 0 var(--ink),0 6px 12px rgba(0,0,0,.1);
+  position:relative;
+}
+header::before{
+  content:"漫画";position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-family:"Yu Mincho","MS Mincho",serif;font-size:36px;font-weight:900;
+  color:var(--ink);opacity:.08;letter-spacing:-2px;pointer-events:none;
+}
+.logo-mark{
+  width:48px;height:48px;display:grid;place-items:center;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  border-radius:50%;font-family:"Yu Mincho",serif;font-size:24px;font-weight:900;
+  box-shadow:3px 3px 0 var(--seal);flex-shrink:0;
+  position:relative;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:3px;border:1px solid var(--paper);border-radius:50%;
+}
+.brand-text{flex:1;min-width:0;position:relative;z-index:1}
+.brand-text h1{
+  font-family:"Georgia",serif;font-weight:900;font-size:clamp(16px,3.2vw,22px);
+  letter-spacing:1px;line-height:1.1;color:var(--ink);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;
+}
+.brand-text .sub{
+  font-size:10px;font-weight:700;letter-spacing:2px;color:var(--seal);
+  margin-top:3px;font-style:italic;
+}
+.status-badge{
+  background:var(--seal);color:var(--paper);border:2px solid var(--ink);
+  padding:5px 9px;border-radius:2px;font-size:10px;font-weight:900;letter-spacing:1px;
+  box-shadow:2px 2px 0 var(--ink);white-space:nowrap;
+  position:relative;z-index:1;
+}
+main{max-width:1100px;margin:0 auto;padding:18px;position:relative;z-index:1}
+.hero{
+  position:relative;background:var(--card);border:3px solid var(--ink);
+  padding:clamp(22px,4vw,38px);overflow:hidden;
+  box-shadow:6px 6px 0 var(--ink),12px 12px 0 var(--seal-soft);
+  margin-bottom:20px;
+  background-image:
+    radial-gradient(rgba(20,20,20,.08) 1.2px,transparent 1.3px),
+    linear-gradient(135deg,var(--card),var(--paper-dark));
+  background-size:8px 8px,100% 100%;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent 0 30px,rgba(20,20,20,.04) 30px 31px);
+}
+.hero::after{
+  content:"日の出";position:absolute;right:-30px;bottom:-40px;
+  font-family:"Yu Mincho","MS Mincho",serif;font-size:180px;font-weight:900;
+  color:var(--seal);opacity:.08;letter-spacing:-8px;pointer-events:none;line-height:1;
+}
+.hero-copy{position:relative;z-index:1;max-width:600px}
+.eyebrow{
+  display:inline-block;background:var(--ink);color:var(--paper);
+  padding:4px 10px;font-size:10px;font-weight:900;letter-spacing:2px;
+  margin-bottom:12px;box-shadow:2px 2px 0 var(--seal);transform:rotate(-1deg);
+}
+.hero h2{
+  font-family:"Georgia",serif;font-weight:900;font-size:clamp(28px,7vw,52px);
+  line-height:.95;color:var(--ink);margin:8px 0 12px;overflow-wrap:anywhere;
+  text-shadow:3px 3px 0 var(--seal-soft);
+  letter-spacing:-1px;
+}
+.hero h2 em{color:var(--seal);font-style:italic}
+.hero p{font-size:clamp(13px,1.8vw,15px);max-width:480px;color:var(--ink-soft);line-height:1.6}
+.hero .sticker{
+  display:inline-block;margin-top:16px;padding:6px 14px;background:var(--seal);color:var(--paper);
+  border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(-2deg);font-weight:900;font-size:12px;letter-spacing:1px;
+}
+.comic-burst{
+  position:absolute;right:6%;top:18%;transform:rotate(-8deg);
+  font-family:"Yu Mincho",serif;font-size:clamp(22px,4vw,38px);
+  color:var(--seal);font-weight:900;
+  padding:12px 16px;
+  border:3px solid var(--ink);background:var(--paper);
+  box-shadow:4px 4px 0 var(--ink);
+  z-index:0;pointer-events:none;letter-spacing:2px;
+}
+.comic-burst::before,.comic-burst::after{
+  content:"*";position:absolute;color:var(--seal);font-size:20px;
+}
+.comic-burst::before{top:-12px;left:-8px}
+.comic-burst::after{bottom:-12px;right:-8px}
+.search-area{margin-bottom:18px}
+.search-box{
+  position:relative;background:var(--card);border:2px solid var(--ink);
+  display:flex;align-items:center;overflow:hidden;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.search-box::before{
+  content:"🔍";padding:0 14px;font-size:16px;border-right:2px solid var(--ink);
+  background:var(--ink);color:var(--paper);height:100%;display:grid;place-items:center;min-height:50px;
+}
+.search-box input{
+  flex:1;border:none;background:transparent;padding:14px 14px;
+  font-size:15px;font-weight:600;color:var(--ink);outline:none;font-family:inherit;
+}
+.search-box input::placeholder{color:var(--ink-fade);font-style:italic}
+.section-title{
+  font-family:"Georgia",serif;font-size:15px;font-weight:900;letter-spacing:2px;
+  margin:22px 0 12px;padding:6px 14px;background:var(--ink);color:var(--paper);
+  display:inline-block;box-shadow:3px 3px 0 var(--seal);
+  transform:rotate(-1deg);text-transform:uppercase;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tool{
+  position:relative;background:var(--card);border:2px solid var(--ink);padding:14px 12px;
+  text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+  overflow:hidden;min-height:120px;display:flex;flex-direction:column;gap:6px;
+  background-image:radial-gradient(rgba(20,20,20,.06) 1px,transparent 1.1px);
+  background-size:6px 6px;
+}
+.tool::before{
+  content:"";position:absolute;top:0;left:0;width:4px;height:100%;
+  background:var(--seal);transition:width .2s;
+}
+.tool[data-color="blue"]::before{background:var(--blue)}
+.tool[data-color="green"]::before{background:var(--green)}
+.tool[data-color="purple"]::before{background:var(--purple)}
+.tool[data-color="orange"]::before{background:var(--gold)}
+.tool[data-color="pink"]::before{background:var(--seal)}
+.tool:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.tool:hover::before{width:100%;opacity:.08}
+.tool:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tool .ico{font-size:26px;line-height:1;filter:grayscale(.3)}
+.tool strong{
+  display:block;font-family:"Georgia",serif;font-size:13px;font-weight:900;
+  letter-spacing:.5px;line-height:1.2;margin-top:2px;
+}
+.tool small{display:block;font-size:10px;font-weight:600;color:var(--ink-fade);line-height:1.3;font-style:italic}
+.tool.badge-new::after{
+  content:"新";position:absolute;top:6px;right:6px;background:var(--seal);color:var(--paper);
+  font-size:10px;font-weight:900;padding:2px 6px;border:1.5px solid var(--ink);border-radius:2px;
+  font-family:"Yu Mincho",serif;box-shadow:1px 1px 0 var(--ink);
+}
+.panel{
+  display:none;background:var(--card);border:3px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink),10px 10px 0 var(--seal-soft);
+  padding:20px;margin-bottom:20px;position:relative;
+}
+.panel::before{
+  content:"";position:absolute;inset:6px;border:1px dashed rgba(20,20,20,.15);
+  pointer-events:none;
+}
+.panel.active{display:block;animation:panelIn .3s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px) rotate(-.3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.panel-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;
+  border-bottom:3px double var(--ink);position:relative;
+}
+.panel-head h3{
+  flex:1;font-family:"Georgia",serif;font-size:clamp(16px,3vw,22px);font-weight:900;
+  letter-spacing:.5px;color:var(--ink);line-height:1.1;
+}
+.panel-head h3::before{content:"「 ";color:var(--seal);font-weight:900}
+.panel-head h3::after{content:" 」";color:var(--seal);font-weight:900}
+.panel-close{
+  background:var(--seal);color:var(--paper);border:2px solid var(--ink);
+  width:36px;height:36px;font-size:16px;font-weight:900;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);transition:transform .1s;flex-shrink:0;font-family:inherit;
+}
+.panel-close:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.panel-close:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+label.field{
+  display:block;font-size:11px;font-weight:900;letter-spacing:1.5px;
+  margin-bottom:4px;text-transform:uppercase;color:var(--ink-soft);
+}
+input[type="text"],input[type="number"],input[type="date"],textarea,select{
+  width:100%;background:var(--paper);border:2px solid var(--ink);
+  padding:11px 12px;font-family:inherit;font-size:14px;font-weight:600;
+  color:var(--ink);outline:none;margin-bottom:10px;transition:box-shadow .15s;
+}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(200,16,46,.25)}
+textarea{resize:vertical;min-height:90px;line-height:1.5;font-family:inherit}
+input[type="range"]{
+  width:100%;-webkit-appearance:none;height:6px;background:var(--paper);
+  border:2px solid var(--ink);outline:none;margin:8px 0 14px;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;background:var(--seal);
+  border:2px solid var(--ink);border-radius:50%;cursor:pointer;
+  box-shadow:1px 1px 0 var(--ink);
+}
+input[type="range"]::-moz-range-thumb{
+  width:20px;height:20px;background:var(--seal);border:2px solid var(--ink);border-radius:50%;cursor:pointer;
+}
+input[type="color"]{
+  width:100%;height:50px;border:2px solid var(--ink);cursor:pointer;padding:3px;
+  background:var(--paper);margin-bottom:10px;
+}
+input[type="checkbox"],input[type="radio"]{
+  width:auto;margin-right:6px;cursor:pointer;accent-color:var(--seal);transform:scale(1.2);
+}
+input[type="file"]{width:100%;margin-bottom:10px;font-family:inherit;font-size:13px}
+button.btn{
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  padding:10px 16px;font-family:inherit;font-size:12px;font-weight:900;
+  letter-spacing:1px;cursor:pointer;box-shadow:3px 3px 0 var(--seal);
+  transition:transform .1s,box-shadow .1s;margin:4px 4px 4px 0;
+  text-transform:uppercase;position:relative;
+}
+button.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--seal)}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--seal)}
+button.btn.red{background:var(--seal);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.green{background:var(--green);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.purple{background:var(--purple);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.blue{background:var(--blue);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.orange{background:var(--gold);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.yellow{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+button.btn.pink{background:var(--seal);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn.gray{background:var(--ink-fade);color:var(--paper);box-shadow:3px 3px 0 var(--ink)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{
+  background:var(--paper);border:2px dashed var(--ink);padding:12px;
+  font-size:13px;font-weight:600;min-height:44px;margin:8px 0;
+  overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5;color:var(--ink);
+  background-image:repeating-linear-gradient(0deg,transparent 0 24px,rgba(20,20,20,.05) 24px 25px);
+}
+.result.dark{background:var(--ink);color:#7dffb0;font-family:"Courier New",monospace;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1;min-width:100px}
+.muted{font-size:11px;color:var(--ink-fade);line-height:1.5;margin:6px 0;font-style:italic}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas.game-canvas,canvas.sketch-canvas{
+  display:block;width:100%;max-width:100%;border:2px solid var(--ink);
+  background:var(--paper);box-shadow:4px 4px 0 var(--ink);touch-action:none;
+}
+canvas.sketch-canvas{cursor:crosshair}
+.todo-list{list-style:none;padding:0;margin:10px 0}
+.todo-list li{
+  display:flex;align-items:center;gap:8px;padding:10px;background:var(--paper);
+  border:2px solid var(--ink);margin-bottom:6px;box-shadow:2px 2px 0 var(--ink);font-size:13px;
+}
+.todo-list li.done{opacity:.6}
+.todo-list li.done span{text-decoration:line-through}
+.todo-list li span{flex:1;overflow-wrap:anywhere;font-weight:600}
+.todo-list li button{
+  background:var(--seal);color:var(--paper);border:2px solid var(--ink);
+  padding:4px 8px;font-size:10px;font-weight:900;cursor:pointer;box-shadow:1px 1px 0 var(--ink);
+}
+.swatch{width:100%;height:80px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin:8px 0}
+.grad-preview{height:120px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin:8px 0}
+footer{
+  text-align:center;padding:30px 16px;font-size:10px;font-weight:700;
+  letter-spacing:2px;color:var(--ink-fade);margin-top:20px;
+  border-top:2px double var(--ink);position:relative;z-index:1;
+}
+footer::before{content:"完";display:block;font-family:"Yu Mincho",serif;font-size:24px;color:var(--seal);margin-bottom:6px;font-weight:900}
+.g2048{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--ink-fade);padding:8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);max-width:400px;margin:0 auto}
+.g2048 .cell{aspect-ratio:1;background:var(--paper-dark);display:grid;place-items:center;font-family:"Georgia",serif;font-size:22px;font-weight:900;color:var(--ink-soft);transition:.1s}
+.g2048 .cell[data-v="2"]{background:#e8ddc2}.g2048 .cell[data-v="4"]{background:#dfd0a8}
+.g2048 .cell[data-v="8"]{background:var(--gold);color:var(--paper)}.g2048 .cell[data-v="16"]{background:#d4a017;color:var(--paper)}
+.g2048 .cell[data-v="32"]{background:var(--seal);color:var(--paper)}.g2048 .cell[data-v="64"]{background:#a00d24;color:var(--paper)}
+.g2048 .cell[data-v="128"]{background:var(--green);color:var(--paper);font-size:18px}
+.g2048 .cell[data-v="256"]{background:#3a6147;color:var(--paper);font-size:18px}
+.g2048 .cell[data-v="512"]{background:var(--blue);color:var(--paper);font-size:18px}
+.g2048 .cell[data-v="1024"]{background:#1a2e45;color:var(--paper);font-size:15px}
+.g2048 .cell[data-v="2048"]{background:var(--purple);color:var(--paper);font-size:15px}
+.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:320px;margin:0 auto;background:var(--ink);padding:6px;box-shadow:4px 4px 0 var(--ink)}
+.ttt-board button{aspect-ratio:1;background:var(--paper);border:none;font-family:"Georgia",serif;font-size:56px;cursor:pointer;font-weight:900;transition:.15s}
+.ttt-board button:hover{background:var(--paper-dark)}
+.ttt-board button.x{color:var(--blue)}.ttt-board button.o{color:var(--seal)}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto}
+.mem-card{aspect-ratio:1;background:var(--ink);border:2px solid var(--ink);cursor:pointer;display:grid;place-items:center;font-size:30px;box-shadow:3px 3px 0 var(--ink);transition:.2s;user-select:none;color:var(--paper)}
+.mem-card.flipped{background:var(--paper);color:var(--ink);font-size:34px}
+.mem-card.matched{background:var(--green);color:var(--paper);cursor:default;opacity:.7}
+.mem-card:hover:not(.matched):not(.flipped){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+#reactionBox{min-height:200px;background:var(--seal);border:3px solid var(--ink);display:grid;place-items:center;cursor:pointer;color:var(--paper);font-family:"Georgia",serif;font-size:22px;text-align:center;padding:20px;box-shadow:4px 4px 0 var(--ink);user-select:none;font-weight:900}
+#reactionBox.ready{background:var(--green)}
+.piano-keys{display:flex;gap:4px;height:140px;position:relative;user-select:none;margin-bottom:10px}
+.piano-key{flex:1;background:var(--paper);border:2px solid var(--ink);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:11px;font-weight:900;color:var(--ink-fade);transition:.05s}
+.piano-key:hover,.piano-key.active{background:var(--paper-dark);color:var(--ink)}
+.piano-key.black{background:var(--ink);color:var(--paper);height:60%;position:absolute;z-index:2;font-size:9px;width:8%}
+.piano-key.black:hover,.piano-key.black.active{background:#333}
+.drum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.drum-pad{aspect-ratio:1;background:var(--seal);color:var(--paper);border:2px solid var(--ink);font-family:"Georgia",serif;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;transition:.05s;user-select:none;font-weight:900}
+.drum-pad:active,.drum-pad.hit{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--ink)}
+#avatarCanvas{width:240px;height:240px;image-rendering:pixelated;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:block;margin:0 auto;background:var(--paper)}
+.tweet-card{background:var(--card);border:2px solid var(--ink);padding:16px;box-shadow:4px 4px 0 var(--ink);max-width:500px;margin:10px auto;font-family:"Georgia",serif;color:var(--ink)}
+.tweet-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.tweet-avatar{width:48px;height:48px;border-radius:50%;background:var(--seal);color:var(--paper);display:grid;place-items:center;font-size:22px;flex-shrink:0;font-family:"Georgia",serif;font-weight:900;border:2px solid var(--ink)}
+.tweet-name{font-weight:900;font-size:15px}
+.tweet-handle{color:var(--ink-fade);font-size:13px;font-style:italic}
+.tweet-text{font-size:17px;line-height:1.4;margin-bottom:12px;word-break:break-word;white-space:pre-wrap}
+.tweet-meta{display:flex;gap:20px;color:var(--ink-fade);font-size:13px;border-top:1px solid var(--ink-fade);padding-top:10px;font-style:italic}
+.habit-table{width:100%;font-size:11px;border-collapse:collapse}
+.habit-table th,.habit-table td{border:1px solid var(--ink);padding:4px;text-align:center}
+.habit-table th{background:var(--ink);color:var(--paper);font-weight:900}
+.habit-table td input{width:auto;margin:0;transform:scale(1.3);accent-color:var(--seal)}
+.habit-table td.day-num{font-size:9px;color:var(--ink-fade);background:var(--paper-dark)}
+#chartCanvas{width:100%;max-width:600px;height:300px;display:block;margin:10px auto;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.quote-card{background:var(--card);border:2px solid var(--ink);padding:24px;margin:10px 0;box-shadow:5px 5px 0 var(--seal);position:relative;background-image:radial-gradient(rgba(20,20,20,.05) 1px,transparent 1.1px);background-size:8px 8px}
+.quote-card::before{content:'「';position:absolute;top:-10px;left:10px;font-size:70px;font-family:"Yu Mincho",serif;color:var(--seal);opacity:.3;line-height:1}
+.quote-text{font-size:18px;font-style:italic;line-height:1.5;margin-bottom:12px;position:relative;z-index:1;font-family:"Georgia",serif}
+.quote-author{font-weight:900;text-align:right;color:var(--seal);font-size:14px}
+.fancy-out{background:var(--paper);border:2px solid var(--ink);padding:10px;margin:6px 0;font-size:16px;word-break:break-all;cursor:pointer;transition:.15s;line-height:1.4}
+.fancy-out:hover{background:var(--paper-dark)}
+.fancy-label{font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--ink-fade);text-transform:uppercase;margin-bottom:2px;font-style:italic}
+@media (max-width:640px){
+  main{padding:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .tool{min-height:105px;padding:12px 10px}
+  .tool .ico{font-size:22px}
+  .tool strong{font-size:12px}
+  .hero{padding:18px 14px}
+  .comic-burst{display:none}
+  .hero::after{font-size:120px;right:-30px;bottom:-30px}
+  .panel{padding:14px}
+  header{padding:10px 12px}
+  .logo-mark{width:40px;height:40px;font-size:20px}
+  .status-badge{display:none}
+  .row > *{min-width:100%}
+  .grid-2{grid-template-columns:1fr}
+  .ttt-board button{font-size:40px}
+  .piano-keys{height:110px}
+  .g2048 .cell{font-size:16px}
+  .g2048 .cell[data-v="128"],.g2048 .cell[data-v="256"],.g2048 .cell[data-v="512"]{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-mark">漫</div>
+  <div class="brand-text">
+    <h1>AI RISZZ TOOLS</h1>
+    <div class="sub">MANGA EDITION // 漫画 // 55 TOOLS</div>
+  </div>
+  <div class="status-badge">● 活</div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="comic-burst">漫画!</div>
+  <div class="hero-copy">
+    <div class="eyebrow">★ 漫画 TOOLKIT ★</div>
+    <h2>55+ TOOLS<br><em>MANGA EDITION</em></h2>
+    <p>Game, editor, audio, visual, utility — semua dalam satu aplikasi bergaya manga Jepang. 100% lokal, gratis, tanpa iklan!</p>
+    <div class="sticker">はじめよう! 🎌</div>
+  </div>
+</section>
+
+<div class="search-area" id="searchArea">
+  <div class="search-box">
+    <input type="text" id="toolSearch" placeholder="Cari tools... (snake, 2048, piano, meme, dll)" oninput="filterTools(this.value)">
+  </div>
+</div>
+
+<div id="toolContainer">
+<h2 class="section-title">🎮 ゲーム GAMES</h2>
+<div class="grid">
+  <button class="tool badge-new" data-tool="snake" data-color="green" data-keywords="snake ular game" onclick="openTool('snake')"><div class="ico">🐍</div><strong>SNAKE</strong><small>Ular klasik</small></button>
+  <button class="tool badge-new" data-tool="g2048" data-color="orange" data-keywords="2048 game puzzle" onclick="openTool('g2048')"><div class="ico">🎯</div><strong>2048</strong><small>Puzzle adiktif</small></button>
+  <button class="tool badge-new" data-tool="ttt" data-color="blue" data-keywords="tic tac toe" onclick="openTool('ttt')"><div class="ico">⭕</div><strong>TIC TAC TOE</strong><small>Vs AI</small></button>
+  <button class="tool badge-new" data-tool="rps" data-color="pink" data-keywords="rock paper scissors batu gunting" onclick="openTool('rps')"><div class="ico">✊</div><strong>RPS</strong><small>Vs komputer</small></button>
+  <button class="tool badge-new" data-tool="memory" data-color="purple" data-keywords="memory kartu" onclick="openTool('memory')"><div class="ico">🎴</div><strong>MEMORY</strong><small>Cocokkan kartu</small></button>
+  <button class="tool badge-new" data-tool="reaction" data-color="red" data-keywords="reaction refleks" onclick="openTool('reaction')"><div class="ico">⚡</div><strong>REACTION</strong><small>Uji refleks</small></button>
+  <button class="tool badge-new" data-tool="typing" data-color="blue" data-keywords="typing test wpm" onclick="openTool('typing')"><div class="ico">⌨️</div><strong>TYPING TEST</strong><small>WPM tester</small></button>
+</div>
+
+<h2 class="section-title">🎨 芸術 CREATIVE</h2>
+<div class="grid">
+  <button class="tool badge-new" data-tool="sketch" data-color="purple" data-keywords="sketch draw gambar" onclick="openTool('sketch')"><div class="ico">✏️</div><strong>SKETCH PAD</strong><small>Gambar bebas</small></button>
+  <button class="tool badge-new" data-tool="pixel" data-color="pink" data-keywords="pixel art" onclick="openTool('pixel')"><div class="ico">🖌️</div><strong>PIXEL ART</strong><small>Editor 16x16</small></button>
+  <button class="tool badge-new" data-tool="meme" data-color="orange" data-keywords="meme" onclick="openTool('meme')"><div class="ico">😂</div><strong>MEME GEN</strong><small>Bikin meme</small></button>
+  <button class="tool badge-new" data-tool="foto" data-color="blue" data-keywords="foto filter" onclick="openTool('foto')"><div class="ico">🖼️</div><strong>FOTO FILTER</strong><small>Efek gambar</small></button>
+  <button class="tool badge-new" data-tool="fancy" data-color="purple" data-keywords="fancy text" onclick="openTool('fancy')"><div class="ico">✨</div><strong>FANCY TEXT</strong><small>Font sosmed</small></button>
+  <button class="tool badge-new" data-tool="zalgo" data-color="red" data-keywords="zalgo glitch" onclick="openTool('zalgo')"><div class="ico">👾</div><strong>ZALGO</strong><small>Glitch text</small></button>
+  <button class="tool badge-new" data-tool="palette" data-color="orange" data-keywords="palette color" onclick="openTool('palette')"><div class="ico">🎭</div><strong>PALETTE</strong><small>Skema warna</small></button>
+  <button class="tool badge-new" data-tool="avatar" data-color="green" data-keywords="avatar" onclick="openTool('avatar')"><div class="ico">👤</div><strong>AVATAR</strong><small>Pixel avatar</small></button>
+</div>
+
+<h2 class="section-title">🎵 音楽 AUDIO</h2>
+<div class="grid">
+  <button class="tool badge-new" data-tool="piano" data-color="blue" data-keywords="piano" onclick="openTool('piano')"><div class="ico">🎹</div><strong>PIANO</strong><small>13 tuts</small></button>
+  <button class="tool badge-new" data-tool="drum" data-color="orange" data-keywords="drum" onclick="openTool('drum')"><div class="ico">🥁</div><strong>DRUM PAD</strong><small>8 pad</small></button>
+  <button class="tool badge-new" data-tool="soundmeter" data-color="red" data-keywords="sound meter" onclick="openTool('soundmeter')"><div class="ico">🔊</div><strong>SOUND METER</strong><small>Ukur suara</small></button>
+  <button class="tool badge-new" data-tool="tts" data-color="purple" data-keywords="tts text to speech" onclick="openTool('tts')"><div class="ico">🗣️</div><strong>TTS</strong><small>Baca teks</small></button>
+</div>
+
+<h2 class="section-title">🎯 楽しい FUN</h2>
+<div class="grid">
+  <button class="tool badge-new" data-tool="tweet" data-color="blue" data-keywords="tweet" onclick="openTool('tweet')"><div class="ico">🐦</div><strong>FAKE TWEET</strong><small>Bikin tweet</small></button>
+  <button class="tool badge-new" data-tool="quote" data-color="purple" data-keywords="quote" onclick="openTool('quote')"><div class="ico">💭</div><strong>QUOTE</strong><small>Kata mutiara</small></button>
+  <button class="tool badge-new" data-tool="habit" data-color="green" data-keywords="habit tracker" onclick="openTool('habit')"><div class="ico">📅</div><strong>HABIT</strong><small>30 hari</small></button>
+  <button class="tool badge-new" data-tool="chart" data-color="orange" data-keywords="chart grafik" onclick="openTool('chart')"><div class="ico">📊</div><strong>CHART</strong><small>Bar chart</small></button>
+</div>
+
+<h2 class="section-title">🔧 道具 TOOLS</h2>
+<div class="grid">
+  <button class="tool" data-tool="calc" data-color="blue" data-keywords="kalkulator" onclick="openTool('calc')"><div class="ico">🔢</div><strong>KALKULATOR</strong><small>Hitung</small></button>
+  <button class="tool" data-tool="random" data-color="red" data-keywords="random" onclick="openTool('random')"><div class="ico">🎲</div><strong>RANDOM</strong><small>Angka acak</small></button>
+  <button class="tool" data-tool="dice" data-color="green" data-keywords="dadu" onclick="openTool('dice')"><div class="ico">🎯</div><strong>DADU</strong><small>Lempar</small></button>
+  <button class="tool" data-tool="coin" data-color="orange" data-keywords="koin" onclick="openTool('coin')"><div class="ico">🪙</div><strong>KOIN</strong><small>Heads/tails</small></button>
+  <button class="tool" data-tool="bmi" data-color="orange" data-keywords="bmi" onclick="openTool('bmi')"><div class="ico">⚖️</div><strong>BMI</strong><small>Berat</small></button>
+  <button class="tool" data-tool="age" data-color="purple" data-keywords="usia" onclick="openTool('age')"><div class="ico">🎂</div><strong>USIA</strong><small>Umur</small></button>
+  <button class="tool" data-tool="tip" data-color="green" data-keywords="tip" onclick="openTool('tip')"><div class="ico">💰</div><strong>TIP</strong><small>Hitung tip</small></button>
+  <button class="tool" data-tool="case" data-color="blue" data-keywords="case" onclick="openTool('case')"><div class="ico">🔤</div><strong>CASE</strong><small>Kapital</small></button>
+  <button class="tool" data-tool="word" data-color="purple" data-keywords="word count" onclick="openTool('word')"><div class="ico">📝</div><strong>WORD</strong><small>Hitung teks</small></button>
+  <button class="tool" data-tool="lorem" data-color="orange" data-keywords="lorem" onclick="openTool('lorem')"><div class="ico">📄</div><strong>LOREM</strong><small>Dummy</small></button>
+  <button class="tool" data-tool="morse" data-color="red" data-keywords="morse" onclick="openTool('morse')"><div class="ico">📡</div><strong>MORSE</strong><small>Sandi</small></button>
+  <button class="tool" data-tool="base64" data-color="green" data-keywords="base64" onclick="openTool('base64')"><div class="ico">🔐</div><strong>BASE64</strong><small>Encode</small></button>
+  <button class="tool" data-tool="hash" data-color="purple" data-keywords="hash sha" onclick="openTool('hash')"><div class="ico">#️⃣</div><strong>HASH</strong><small>SHA</small></button>
+  <button class="tool" data-tool="json" data-color="blue" data-keywords="json" onclick="openTool('json')"><div class="ico">📋</div><strong>JSON</strong><small>Format</small></button>
+  <button class="tool" data-tool="reverse" data-color="orange" data-keywords="reverse" onclick="openTool('reverse')"><div class="ico">↔️</div><strong>REVERSE</strong><small>Balik</small></button>
+  <button class="tool" data-tool="binary" data-color="red" data-keywords="binary" onclick="openTool('binary')"><div class="ico">💻</div><strong>BINARY</strong><small>Konversi</small></button>
+  <button class="tool" data-tool="stopwatch" data-color="green" data-keywords="stopwatch" onclick="openTool('stopwatch')"><div class="ico">⏱️</div><strong>STOPWATCH</strong><small>Timer</small></button>
+  <button class="tool" data-tool="countdown" data-color="red" data-keywords="countdown" onclick="openTool('countdown')"><div class="ico">⏳</div><strong>COUNTDOWN</strong><small>Mundur</small></button>
+  <button class="tool" data-tool="pomodoro" data-color="orange" data-keywords="pomodoro" onclick="openTool('pomodoro')"><div class="ico">🍅</div><strong>POMODORO</strong><small>Fokus</small></button>
+  <button class="tool" data-tool="qr" data-color="blue" data-keywords="qr" onclick="openTool('qr')"><div class="ico">📱</div><strong>QR</strong><small>QR code</small></button>
+  <button class="tool" data-tool="password" data-color="red" data-keywords="password" onclick="openTool('password')"><div class="ico">🔑</div><strong>PASSWORD</strong><small>Pass kuat</small></button>
+  <button class="tool" data-tool="convert" data-color="purple" data-keywords="convert" onclick="openTool('convert')"><div class="ico">📏</div><strong>KONVERTER</strong><small>Satuan</small></button>
+  <button class="tool" data-tool="notes" data-color="orange" data-keywords="notes" onclick="openTool('notes')"><div class="ico">📓</div><strong>NOTES</strong><small>Catatan</small></button>
+  <button class="tool" data-tool="todo" data-color="green" data-keywords="todo" onclick="openTool('todo')"><div class="ico">✅</div><strong>TO-DO</strong><small>Tugas</small></button>
+  <button class="tool" data-tool="color" data-color="orange" data-keywords="color" onclick="openTool('color')"><div class="ico">🎨</div><strong>COLOR</strong><small>Picker</small></button>
+  <button class="tool" data-tool="gradient" data-color="purple" data-keywords="gradient" onclick="openTool('gradient')"><div class="ico">🌈</div><strong>GRADIENT</strong><small>CSS</small></button>
+  <button class="tool" data-tool="device" data-color="blue" data-keywords="device" onclick="openTool('device')"><div class="ico">📊</div><strong>DEVICE</strong><small>Info</small></button>
+  <button class="tool" data-tool="flash" data-color="orange" data-keywords="flash senter" onclick="openTool('flash')"><div class="ico">🔦</div><strong>SENTER</strong><small>Torch</small></button>
+  <button class="tool" data-tool="voice" data-color="red" data-keywords="voice record" onclick="openTool('voice')"><div class="ico">🎤</div><strong>VOICE</strong><small>Rekam</small></button>
+  <button class="tool" data-tool="screen" data-color="green" data-keywords="screen record" onclick="openTool('screen')"><div class="ico">🖥️</div><strong>SCREEN REC</strong><small>Layar</small></button>
+  <button class="tool" data-tool="imgb64" data-color="purple" data-keywords="image base64" onclick="openTool('imgb64')"><div class="ico">🖼️</div><strong>IMG→B64</strong><small>Konversi</small></button>
+  <button class="tool" data-tool="terminal" data-color="orange" data-keywords="terminal" onclick="openTool('terminal')"><div class="ico">⌨️</div><strong>TERMINAL</strong><small>Console</small></button>
+</div>
+</div>
+
+<section class="panel" id="p-snake"><div class="panel-head"><h3>🐍 SNAKE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;font-weight:900">Score: <span id="snakeScore">0</span> | High: <span id="snakeHigh">0</span></div>
+<canvas id="snakeCanvas" class="game-canvas" width="400" height="400" style="max-width:400px;margin:0 auto"></canvas>
+<div style="text-align:center;margin-top:12px"><button class="btn green" onclick="startSnake()">START</button><button class="btn yellow" onclick="toggleSnakePause()">PAUSE</button></div>
+<p class="muted" style="text-align:center">Kontrol: ↑↓←→ atau WASD.</p></section>
+
+<section class="panel" id="p-g2048"><div class="panel-head"><h3>🎯 2048</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="text-align:center;margin-bottom:10px;font-family:Georgia,serif;font-size:18px;font-weight:900">Score: <span id="g2048Score">0</span> | Best: <span id="g2048Best">0</span></div>
+<div class="g2048" id="g2048Grid"></div>
+<div style="text-align:center;margin-top:12px"><button class="btn green" onclick="init2048()">NEW GAME</button></div>
+<p class="muted" style="text-align:center">Gabungkan angka sampai 2048!</p></section>
+
+<section class="panel" id="p-ttt"><div class="panel-head"><h3>⭕ TIC TAC TOE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="text-align:center;margin-bottom:10px;font-size:16px;font-weight:900">Kamu: <span style="color:#2c4a6e">X</span> | AI: <span style="color:#c8102e">O</span></div>
+<div class="ttt-board" id="tttBoard"></div>
+<div style="text-align:center;margin-top:12px"><button class="btn green" onclick="initTTT()">NEW GAME</button><button class="btn yellow" onclick="toggleTTTDifficulty()" id="tttDiffBtn">HARD</button></div>
+<div id="tttStatus" class="result" style="text-align:center;font-weight:900">Klik kotak untuk mulai</div></section>
+
+<section class="panel" id="p-rps"><div class="panel-head"><h3>✊ RPS</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="text-align:center;margin:10px 0"><div style="font-size:80px;margin:10px 0" id="rpsEmoji">❔</div><div style="font-family:Georgia;font-size:16px;font-weight:900">Kamu <span id="rpsW">0</span> — <span id="rpsL">0</span> AI | Draw: <span id="rpsD">0</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<button class="btn red" onclick="playRPS('rock')" style="font-size:30px;padding:20px">✊</button>
+<button class="btn blue" onclick="playRPS('paper')" style="font-size:30px;padding:20px">✋</button>
+<button class="btn green" onclick="playRPS('scissors')" style="font-size:30px;padding:20px">✌️</button>
+</div>
+<div id="rpsResult" class="result" style="text-align:center;font-size:16px">Pilih senjata!</div></section>
+
+<section class="panel" id="p-memory"><div class="panel-head"><h3>🎴 MEMORY</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="text-align:center;font-family:Georgia;font-size:16px;font-weight:900;margin-bottom:10px">Moves: <span id="memMoves">0</span> | Pairs: <span id="memPairs">0</span>/8 | Time: <span id="memTime">0</span>s</div>
+<div class="mem-grid" id="memGrid"></div>
+<div style="text-align:center;margin-top:12px"><button class="btn green" onclick="initMemory()">NEW GAME</button></div></section>
+
+<section class="panel" id="p-reaction"><div class="panel-head"><h3>⚡ REACTION TEST</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="reactionBox" onclick="clickReaction()">KLIK UNTUK MULAI</div>
+<div style="text-align:center;margin-top:12px"><button class="btn blue" onclick="resetReaction()">RESET</button></div>
+<div id="reactionResult" class="result" style="text-align:center">Best: <span id="reactionBest">-</span></div></section>
+
+<section class="panel" id="p-typing"><div class="panel-head"><h3>⌨️ TYPING TEST</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="typingText" style="background:var(--paper);border:2px solid var(--ink);padding:16px;font-size:16px;line-height:1.7;font-family:"Courier New",monospace;margin-bottom:10px;box-shadow:3px 3px 0 var(--ink);min-height:100px">Klik START untuk memulai...</div>
+<input type="text" id="typingInput" placeholder="Ketik di sini..." oninput="checkTyping()" disabled autocomplete="off" style="font-size:16px;font-family:'Courier New',monospace">
+<div class="row" style="text-align:center">
+<div><div style="font-family:Georgia;font-size:20px;font-weight:900" id="typeWPM">0</div><small>WPM</small></div>
+<div><div style="font-family:Georgia;font-size:20px;font-weight:900" id="typeAcc">100</div><small>% Akurasi</small></div>
+<div><div style="font-family:Georgia;font-size:20px;font-weight:900" id="typeTime">0</div><small>Detik</small></div>
+</div>
+<button class="btn green" onclick="startTyping()">START</button>
+<button class="btn yellow" onclick="resetTyping()">RESET</button></section>
+
+<section class="panel" id="p-sketch"><div class="panel-head"><h3>✏️ SKETCH PAD</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row">
+<div><label class="field">Warna</label><input type="color" id="sketchColor" value="#141414"></div>
+<div><label class="field">Tebal: <span id="sketchSizeLabel">3</span>px</label><input type="range" id="sketchSize" min="1" max="30" value="3" oninput="document.getElementById('sketchSizeLabel').textContent=this.value"></div>
+</div>
+<canvas id="sketchCanvas" class="sketch-canvas" width="800" height="600"></canvas>
+<div style="margin-top:10px"><button class="btn red" onclick="clearSketch()">CLEAR</button><button class="btn green" onclick="downloadSketch()">⬇ DOWNLOAD</button><button class="btn blue" onclick="toggleEraser()" id="eraserBtn">ERASER: OFF</button></div></section>
+
+<section class="panel" id="p-pixel"><div class="panel-head"><h3>🖌️ PIXEL ART</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:flex-start">
+<div><label class="field">Warna</label><input type="color" id="pixelColor" value="#141414" style="width:100%;max-width:200px"></div>
+<div><label class="field">Tools</label><button class="btn gray" id="pixelEraser" onclick="togglePixelEraser()">ERASER</button></div>
+</div>
+<div id="pixelGrid" style="display:grid;grid-template-columns:repeat(16,1fr);gap:1px;background:var(--ink);padding:2px;max-width:480px;margin:10px auto;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)"></div>
+<div style="text-align:center;margin-top:10px"><button class="btn red" onclick="clearPixel()">CLEAR</button><button class="btn green" onclick="downloadPixel()">⬇ PNG</button></div></section>
+
+<section class="panel" id="p-meme"><div class="panel-head"><h3>😂 MEME GEN</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<input type="file" id="memeFile" accept="image/*" onchange="loadMeme()">
+<label class="field">Text Atas</label><input type="text" id="memeTop" value="TEXT ATAS" oninput="renderMeme()">
+<label class="field">Text Bawah</label><input type="text" id="memeBottom" value="TEXT BAWAH" oninput="renderMeme()">
+<div style="text-align:center;margin:10px 0"><canvas id="memeCanvas" width="500" height="500" style="max-width:100%;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)"></canvas></div>
+<button class="btn green" onclick="downloadMeme()">⬇ MEME</button></section>
+
+<section class="panel" id="p-foto"><div class="panel-head"><h3>🖼️ FOTO FILTER</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<input type="file" id="fotoFile" accept="image/*" onchange="loadFoto()">
+<label class="field">Filter</label>
+<select id="fotoFilter" onchange="renderFoto()">
+<option value="none">Normal</option><option value="grayscale">Grayscale</option><option value="sepia">Sepia</option>
+<option value="invert">Invert</option><option value="blur">Blur</option><option value="brightness">Brightness</option>
+<option value="contrast">Contrast</option><option value="saturate">Saturate</option><option value="hue">Hue</option>
+<option value="vintage">Vintage</option><option value="cool">Cool</option><option value="warm">Warm</option>
+</select>
+<label class="field">Intensity: <span id="fotoIntLabel">100</span>%</label>
+<input type="range" id="fotoIntensity" min="0" max="200" value="100" oninput="document.getElementById('fotoIntLabel').textContent=this.value;renderFoto()">
+<div style="text-align:center;margin:10px 0"><canvas id="fotoCanvas" style="max-width:100%;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)"></canvas></div>
+<button class="btn green" onclick="downloadFoto()">⬇ DOWNLOAD</button></section>
+
+<section class="panel" id="p-fancy"><div class="panel-head"><h3>✨ FANCY TEXT</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Masukkan Teks</label>
+<input type="text" id="fancyIn" placeholder="Ketik teks..." oninput="genFancy()">
+<div id="fancyOut" style="margin-top:10px">Klik style untuk copy</div></section>
+
+<section class="panel" id="p-zalgo"><div class="panel-head"><h3>👾 ZALGO</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Masukkan Teks</label><input type="text" id="zalgoIn" value="GLITCH" oninput="genZalgo()">
+<label class="field">Intensity: <span id="zalgoLabel">5</span></label>
+<input type="range" id="zalgoInt" min="1" max="15" value="5" oninput="document.getElementById('zalgoLabel').textContent=this.value;genZalgo()">
+<div id="zalgoOut" class="result" style="min-height:80px;font-size:16px;word-break:break-all;cursor:pointer" onclick="copyEl('zalgoOut')">Hasil muncul di sini</div></section>
+
+<section class="panel" id="p-palette"><div class="panel-head"><h3>🎭 PALETTE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Warna Dasar</label><input type="color" id="paletteBase" value="#c8102e" oninput="genPalette()">
+<label class="field">Mode</label>
+<select id="paletteMode" onchange="genPalette()">
+<option value="analogous">Analogous</option><option value="complementary">Complementary</option>
+<option value="triadic">Triadic</option><option value="tetradic">Tetradic</option><option value="monochromatic">Monochromatic</option>
+</select>
+<div id="paletteOut" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0"></div>
+<div id="paletteCodes" class="result" style="font-family:monospace;font-size:12px">Klik swatch untuk copy HEX</div></section>
+
+<section class="panel" id="p-avatar"><div class="panel-head"><h3>👤 AVATAR</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Seed / Nama</label><input type="text" id="avatarSeed" placeholder="Nama kamu" oninput="genAvatar()">
+<canvas id="avatarCanvas" width="240" height="240"></canvas>
+<div style="text-align:center;margin-top:12px"><button class="btn blue" onclick="genAvatar()">🎲 RANDOM</button><button class="btn green" onclick="downloadAvatar()">⬇ PNG</button></div></section>
+
+<section class="panel" id="p-piano"><div class="panel-head"><h3>🎹 PIANO</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<p class="muted">Klik tuts untuk main. Keyboard: A S D F G H J K.</p>
+<div class="piano-keys" id="pianoKeys"></div>
+<div id="pianoInfo" class="result" style="text-align:center">Tekan tuts untuk main</div></section>
+
+<section class="panel" id="p-drum"><div class="panel-head"><h3>🥁 DRUM PAD</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<p class="muted">Klik pad atau pakai keyboard 1-8.</p>
+<div class="drum-grid" id="drumGrid"></div>
+<div id="drumInfo" class="result" style="text-align:center">Tekan pad untuk main</div></section>
+
+<section class="panel" id="p-soundmeter"><div class="panel-head"><h3>🔊 SOUND METER</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="smStatus" class="result">Klik START untuk ukur level suara.</div>
+<canvas id="smCanvas" width="600" height="200" style="width:100%;max-width:100%;border:2px solid var(--ink);background:var(--ink);display:block;margin:10px 0"></canvas>
+<div style="text-align:center"><button class="btn green" onclick="startSoundMeter()">START</button><button class="btn red" onclick="stopSoundMeter()">STOP</button></div>
+<p class="muted">Butuh HTTPS/localhost.</p></section>
+
+<section class="panel" id="p-tts"><div class="panel-head"><h3>🗣️ TEXT TO SPEECH</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Teks</label>
+<textarea id="ttsIn" placeholder="Tulis teks..." style="min-height:100px">Halo, saya AI RISZZ TOOLS Manga Edition.</textarea>
+<label class="field">Suara</label><select id="ttsVoice"></select>
+<label class="field">Kecepatan: <span id="ttsRateLabel">1</span>x</label>
+<input type="range" id="ttsRate" min="0.5" max="2" step="0.1" value="1" oninput="document.getElementById('ttsRateLabel').textContent=this.value">
+<label class="field">Pitch: <span id="ttsPitchLabel">1</span></label>
+<input type="range" id="ttsPitch" min="0" max="2" step="0.1" value="1" oninput="document.getElementById('ttsPitchLabel').textContent=this.value">
+<button class="btn green" onclick="speakTTS()">▶ BACA</button>
+<button class="btn red" onclick="stopTTS()">■ STOP</button></section>
+
+<section class="panel" id="p-tweet"><div class="panel-head"><h3>🐦 FAKE TWEET</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row">
+<div><label class="field">Nama</label><input type="text" id="tweetName" value="Rissz Void" oninput="renderTweet()"></div>
+<div><label class="field">Handle</label><input type="text" id="tweetHandle" value="risszvoid" oninput="renderTweet()"></div>
+</div>
+<label class="field">Tweet</label>
+<textarea id="tweetText" oninput="renderTweet()" style="min-height:80px">Baru aja bikin 55 tools dalam 1 HTML file. Gila sih ini. 🔥</textarea>
+<label class="field">Likes</label>
+<input type="text" id="tweetLikes" value="1.2K" oninput="renderTweet()">
+<div class="tweet-card" id="tweetPreview">
+  <div class="tweet-head">
+    <div class="tweet-avatar">R</div>
+    <div><div class="tweet-name" id="tweetNameOut">Rissz Void</div><div class="tweet-handle" id="tweetHandleOut">@risszvoid</div></div>
+  </div>
+  <div class="tweet-text" id="tweetTextOut">Baru aja bikin 55 tools dalam 1 HTML file. Gila sih ini. 🔥</div>
+  <div class="tweet-meta">💬 24 &nbsp; 🔁 89 &nbsp; ❤️ <span id="tweetLikesOut">1.2K</span></div>
+</div>
+<button class="btn green" onclick="downloadTweet()">⬇ PNG</button></section>
+
+<section class="panel" id="p-quote"><div class="panel-head"><h3>💭 QUOTE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="quote-card" id="quoteCard">
+  <div class="quote-text" id="quoteText">Klik tombol untuk generate quote inspiratif.</div>
+  <div class="quote-author" id="quoteAuthor">- Rissz</div>
+</div>
+<button class="btn purple" onclick="genQuote()">🎲 QUOTE BARU</button>
+<button class="btn blue" onclick="copyQuote()">📋 COPY</button>
+<button class="btn green" onclick="downloadQuote()">⬇ PNG</button></section>
+
+<section class="panel" id="p-habit"><div class="panel-head"><h3>📅 HABIT TRACKER</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Nama Habit</label><input type="text" id="habitName" placeholder="Minum air, olahraga..." oninput="saveHabitName()">
+<label class="field">Progress (30 hari)</label>
+<div style="overflow-x:auto"><table class="habit-table" id="habitTable"></table></div>
+<div style="margin-top:10px;text-align:center"><button class="btn red" onclick="resetHabit()">RESET</button></div></section>
+
+<section class="panel" id="p-chart"><div class="panel-head"><h3>📊 CHART</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Data (1 baris = Label,Nilai)</label>
+<textarea id="chartData" style="min-height:120px;font-family:monospace" oninput="renderChart()">Januari,45
+Februari,72
+Maret,38
+April,91
+Mei,55
+Juni,84</textarea>
+<canvas id="chartCanvas" width="800" height="400"></canvas>
+<button class="btn green" onclick="downloadChart()">⬇ PNG</button></section>
+
+<section class="panel" id="p-calc"><div class="panel-head"><h3>🔢 KALKULATOR</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Ekspresi</label>
+<input type="text" id="calcIn" placeholder="Contoh: (125+75)*2">
+<div><button class="btn blue" onclick="calculate()">HITUNG</button><button class="btn yellow" onclick="document.getElementById('calcIn').value='';document.getElementById('calcOut').textContent='Hasil muncul di sini.'">CLEAR</button></div>
+<div id="calcOut" class="result">Hasil muncul di sini.</div></section>
+
+<section class="panel" id="p-random"><div class="panel-head"><h3>🎲 RANDOM</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><div><label class="field">Min</label><input type="number" id="rndMin" value="1"></div><div><label class="field">Max</label><input type="number" id="rndMax" value="100"></div></div>
+<label class="field">Jumlah</label><input type="number" id="rndCount" value="1" min="1" max="100">
+<button class="btn red" onclick="randomNumbers()">GENERATE</button>
+<div id="rndOut" class="result">Klik generate.</div></section>
+
+<section class="panel" id="p-dice"><div class="panel-head"><h3>🎯 DADU</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><div><label class="field">Jumlah</label><input type="number" id="diceCount" value="2" min="1" max="10"></div><div><label class="field">Sisi</label><select id="diceSides"><option>4</option><option>6</option><option>8</option><option selected>10</option><option>12</option><option>20</option></select></div></div>
+<button class="btn green" onclick="rollDice()">LEMPAR!</button>
+<div id="diceOut" class="result">Klik lempar.</div></section>
+
+<section class="panel" id="p-coin"><div class="panel-head"><h3>🪙 KOIN</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<button class="btn yellow" onclick="flipCoin()">LEMPAR!</button>
+<div id="coinOut" class="result">Klik lempar.</div>
+<p class="muted">Statistik: <span id="coinStats">0 × H | 0 × T</span></p></section>
+
+<section class="panel" id="p-bmi"><div class="panel-head"><h3>⚖️ BMI</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><div><label class="field">Tinggi (cm)</label><input type="number" id="bmiH" value="170"></div><div><label class="field">Berat (kg)</label><input type="number" id="bmiW" value="65"></div></div>
+<button class="btn orange" onclick="calcBMI()">HITUNG</button>
+<div id="bmiOut" class="result">Isi lalu hitung.</div></section>
+
+<section class="panel" id="p-age"><div class="panel-head"><h3>🎂 USIA</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Tanggal Lahir</label><input type="date" id="birthDate">
+<button class="btn purple" onclick="calcAge()">HITUNG</button>
+<div id="ageOut" class="result">Pilih tanggal.</div></section>
+
+<section class="panel" id="p-tip"><div class="panel-head"><h3>💰 TIP</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><div><label class="field">Tagihan</label><input type="number" id="tipBill" value="100000"></div><div><label class="field">Tip %</label><input type="number" id="tipPct" value="10"></div><div><label class="field">Split</label><input type="number" id="tipSplit" value="1" min="1"></div></div>
+<button class="btn green" onclick="calcTip()">HITUNG</button>
+<div id="tipOut" class="result">Isi lalu hitung.</div></section>
+
+<section class="panel" id="p-case"><div class="panel-head"><h3>🔤 CASE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="caseIn" placeholder="Tulis teks..."></textarea>
+<div>
+<button class="btn blue" onclick="convertCase('upper')">UPPER</button>
+<button class="btn purple" onclick="convertCase('lower')">lower</button>
+<button class="btn orange" onclick="convertCase('title')">Title</button>
+<button class="btn yellow" onclick="convertCase('sentence')">Sentence</button>
+<button class="btn green" onclick="convertCase('alt')">aLtErN</button>
+<button class="btn red" onclick="convertCase('snake')">snake</button>
+<button class="btn blue" onclick="convertCase('camel')">camel</button>
+</div>
+<div id="caseOut" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-word"><div class="panel-head"><h3>📝 WORD COUNT</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="wordIn" placeholder="Paste teks..." oninput="countWords()"></textarea>
+<div id="wordOut" class="result">Statistik muncul saat mengetik.</div></section>
+
+<section class="panel" id="p-lorem"><div class="panel-head"><h3>📄 LOREM</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Jumlah Paragraf</label><input type="number" id="loremCount" value="3" min="1" max="20">
+<button class="btn orange" onclick="genLorem()">GENERATE</button>
+<button class="btn blue" onclick="copyEl('loremOut')">COPY</button>
+<div id="loremOut" class="result">Klik generate.</div></section>
+
+<section class="panel" id="p-morse"><div class="panel-head"><h3>📡 MORSE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="morseIn" placeholder="Teks atau morse..."></textarea>
+<div>
+<button class="btn orange" onclick="toMorse()">→ MORSE</button>
+<button class="btn green" onclick="fromMorse()">→ TEKS</button>
+<button class="btn blue" onclick="copyEl('morseOut')">COPY</button>
+</div>
+<div id="morseOut" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-base64"><div class="panel-head"><h3>🔐 BASE64</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="b64In" placeholder="Teks atau base64..."></textarea>
+<div>
+<button class="btn green" onclick="encodeB64()">ENCODE</button>
+<button class="btn blue" onclick="decodeB64()">DECODE</button>
+<button class="btn yellow" onclick="copyEl('b64Out')">COPY</button>
+</div>
+<div id="b64Out" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-hash"><div class="panel-head"><h3>#️⃣ HASH</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="hashIn" placeholder="Teks..."></textarea>
+<div>
+<button class="btn purple" onclick="genHash('SHA-1')">SHA-1</button>
+<button class="btn blue" onclick="genHash('SHA-256')">SHA-256</button>
+<button class="btn green" onclick="genHash('SHA-384')">SHA-384</button>
+<button class="btn orange" onclick="genHash('SHA-512')">SHA-512</button>
+</div>
+<div id="hashOut" class="result">Hasil hash di sini.</div></section>
+
+<section class="panel" id="p-json"><div class="panel-head"><h3>📋 JSON</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="jsonIn" placeholder='{"nama":"Budi","umur":25}'></textarea>
+<div>
+<button class="btn blue" onclick="formatJSON()">PRETTY</button>
+<button class="btn yellow" onclick="minifyJSON()">MINIFY</button>
+<button class="btn green" onclick="validateJSON()">VALIDATE</button>
+</div>
+<div id="jsonOut" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-reverse"><div class="panel-head"><h3>↔️ REVERSE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="revIn" placeholder="Teks..."></textarea>
+<button class="btn orange" onclick="reverseText()">BALIK TEKS</button>
+<button class="btn purple" onclick="reverseWords()">BALIK KATA</button>
+<div id="revOut" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-binary"><div class="panel-head"><h3>💻 BINARY</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Angka</label><input type="text" id="binIn" value="255" oninput="convertBase()">
+<label class="field">Dari Basis</label>
+<select id="binFrom" onchange="convertBase()"><option value="10">Desimal</option><option value="2">Biner</option><option value="8">Oktal</option><option value="16">Hex</option></select>
+<div id="binOut" class="result">Hasil di sini.</div></section>
+
+<section class="panel" id="p-stopwatch"><div class="panel-head"><h3>⏱️ STOPWATCH</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="swDisplay" class="result" style="text-align:center;font-size:32px;font-family:'Courier New',monospace;font-weight:bold;padding:20px">00:00.00</div>
+<div>
+<button class="btn green" onclick="startSW()">START</button>
+<button class="btn yellow" onclick="pauseSW()">PAUSE</button>
+<button class="btn red" onclick="resetSW()">RESET</button>
+<button class="btn blue" onclick="lapSW()">LAP</button>
+</div>
+<div id="swLaps" class="result" style="max-height:150px;overflow:auto">Lap muncul di sini.</div></section>
+
+<section class="panel" id="p-countdown"><div class="panel-head"><h3>⏳ COUNTDOWN</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><div><label class="field">Menit</label><input type="number" id="cdMin" value="5" min="0" max="99" oninput="refreshCDPreview()"></div><div><label class="field">Detik</label><input type="number" id="cdSec" value="0" min="0" max="59" oninput="refreshCDPreview()"></div></div>
+<div id="cdDisplay" class="result" style="text-align:center;font-size:36px;font-family:'Courier New',monospace;font-weight:bold;padding:20px">05:00</div>
+<div>
+<button class="btn green" onclick="startCD()">START</button>
+<button class="btn yellow" onclick="pauseCD()">PAUSE</button>
+<button class="btn red" onclick="resetCD()">RESET</button>
+</div></section>
+
+<section class="panel" id="p-pomodoro"><div class="panel-head"><h3>🍅 POMODORO</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="pomoPhase" style="text-align:center;font-family:Georgia;font-size:20px;color:var(--seal);margin-bottom:8px;font-weight:900">FOKUS 25:00</div>
+<div id="pomoDisplay" class="result" style="text-align:center;font-size:42px;font-family:'Courier New',monospace;font-weight:bold;padding:20px">25:00</div>
+<div>
+<button class="btn green" onclick="startPomo()">START</button>
+<button class="btn yellow" onclick="pausePomo()">PAUSE</button>
+<button class="btn red" onclick="resetPomo()">RESET</button>
+</div></section>
+
+<section class="panel" id="p-qr"><div class="panel-head"><h3>📱 QR</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Teks/URL</label><input type="text" id="qrIn" placeholder="https://example.com">
+<button class="btn blue" onclick="genQR()">GENERATE</button>
+<div id="qrOut" class="result" style="text-align:center;min-height:230px">QR muncul di sini.</div></section>
+
+<section class="panel" id="p-password"><div class="panel-head"><h3>🔑 PASSWORD</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Panjang: <span id="pwLenLabel">16</span></label>
+<input type="range" id="pwLen" min="8" max="64" value="16" oninput="document.getElementById('pwLenLabel').textContent=this.value">
+<div>
+<label class="muted"><input type="checkbox" id="pwUpper" checked> Besar</label>
+<label class="muted"><input type="checkbox" id="pwLower" checked> Kecil</label>
+<label class="muted"><input type="checkbox" id="pwNum" checked> Angka</label>
+<label class="muted"><input type="checkbox" id="pwSym" checked> Simbol</label>
+</div>
+<button class="btn red" onclick="genPassword()">GENERATE</button>
+<button class="btn blue" onclick="copyEl('pwOut')">COPY</button>
+<div id="pwOut" class="result" style="font-family:monospace;font-size:15px">Password muncul di sini.</div>
+<div id="pwStrength" class="muted">Strength: -</div></section>
+
+<section class="panel" id="p-convert"><div class="panel-head"><h3>📏 KONVERTER</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Kategori</label>
+<select id="convType" onchange="fillConvUnits()">
+<option value="length">Panjang</option><option value="weight">Berat</option><option value="temp">Suhu</option>
+<option value="area">Luas</option><option value="volume">Volume</option><option value="speed">Kecepatan</option>
+<option value="data">Data</option><option value="time">Waktu</option>
+</select>
+<div class="row">
+<div><label class="field">Dari</label><input type="number" id="convIn" value="1" oninput="doConvert()"><select id="convFrom" onchange="doConvert()"></select></div>
+<div><label class="field">Ke</label><input type="text" id="convResult" readonly><select id="convTo" onchange="doConvert()"></select></div>
+</div></section>
+
+<section class="panel" id="p-notes"><div class="panel-head"><h3>📓 NOTES</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<textarea id="noteIn" placeholder="Tulis catatan... (auto-save)" style="min-height:200px" oninput="autoSaveNote()"></textarea>
+<div><button class="btn green" onclick="saveNoteNow()">SIMPAN</button><button class="btn red" onclick="clearNoteNow()">HAPUS</button></div>
+<div id="noteStatus" class="muted">Tersimpan lokal.</div></section>
+
+<section class="panel" id="p-todo"><div class="panel-head"><h3>✅ TO-DO</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row"><input type="text" id="todoIn" placeholder="Tugas baru..." onkeydown="if(event.key==='Enter')addTodo()"><button class="btn green" onclick="addTodo()" style="flex:0 0 auto">ADD</button></div>
+<ul id="todoList" class="todo-list"></ul>
+<button class="btn red" onclick="clearTodos()">HAPUS SEMUA</button></section>
+
+<section class="panel" id="p-color"><div class="panel-head"><h3>🎨 COLOR</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<label class="field">Pilih Warna</label><input type="color" id="colPick" value="#c8102e" oninput="updateColor()">
+<div id="colSwatch" class="swatch" style="background:#c8102e"></div>
+<div id="colInfo" class="result">HEX, RGB, HSL</div>
+<p class="muted">Komplementer: <span id="colComp" style="font-weight:900">#000</span></p></section>
+
+<section class="panel" id="p-gradient"><div class="panel-head"><h3>🌈 GRADIENT</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div class="row">
+<div><label class="field">Warna 1</label><input type="color" id="grad1" value="#c8102e" oninput="updateGradient()"></div>
+<div><label class="field">Warna 2</label><input type="color" id="grad2" value="#141414" oninput="updateGradient()"></div>
+</div>
+<label class="field">Sudut: <span id="gradAngleLabel">90</span>°</label>
+<input type="range" id="gradAngle" min="0" max="360" value="90" oninput="document.getElementById('gradAngleLabel').textContent=this.value;updateGradient()">
+<div id="gradPreview" class="grad-preview" style="background:linear-gradient(90deg,#c8102e,#141414)"></div>
+<div id="gradCSS" class="result dark">CSS muncul di sini</div>
+<button class="btn purple" onclick="copyEl('gradCSS')">COPY CSS</button></section>
+
+<section class="panel" id="p-device"><div class="panel-head"><h3>📊 DEVICE</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="devOut" class="result">Memuat...</div>
+<button class="btn blue" onclick="showDevice()">REFRESH</button></section>
+
+<section class="panel" id="p-flash"><div class="panel-head"><h3>🔦 SENTER</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="flashStatus" class="result">Senter belum aktif.</div>
+<button class="btn yellow" onclick="toggleFlash()">NYALA/MATI</button>
+<button class="btn red" onclick="stopFlash()">STOP</button></section>
+
+<section class="panel" id="p-voice"><div class="panel-head"><h3>🎤 VOICE REC</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="voiceStatus" class="result">Siap merekam.</div>
+<div id="voiceTimer" style="text-align:center;font-size:24px;font-family:monospace;font-weight:bold;padding:8px">00:00</div>
+<button class="btn red" onclick="startVoice()" id="voiceRecBtn">● REKAM</button>
+<button class="btn yellow" onclick="stopVoice()">■ STOP</button>
+<audio id="voicePlayback" controls style="width:100%;margin:10px 0;display:none"></audio>
+<a id="voiceDownload" class="btn green" style="display:none;text-decoration:none;text-align:center;margin-top:6px;padding:10px">⬇ DOWNLOAD</a></section>
+
+<section class="panel" id="p-screen"><div class="panel-head"><h3>🖥️ SCREEN REC</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="screenStatus" class="result">Klik start.</div>
+<button class="btn green" onclick="startScreen()">● START</button>
+<button class="btn red" onclick="stopScreen()">■ STOP</button>
+<video id="screenPreview" controls style="width:100%;margin:10px 0;display:none"></video>
+<a id="screenDownload" class="btn blue" style="display:none;text-decoration:none;text-align:center;padding:10px">⬇ DOWNLOAD</a></section>
+
+<section class="panel" id="p-imgb64"><div class="panel-head"><h3>🖼️ IMG→BASE64</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<input type="file" id="imgFile" accept="image/*" onchange="convertImgB64()">
+<div id="imgPreview" style="text-align:center;margin:10px 0"></div>
+<textarea id="imgB64Out" placeholder="Base64..." readonly style="font-family:monospace;font-size:10px;min-height:120px"></textarea>
+<button class="btn blue" onclick="copyEl('imgB64Out')">COPY</button></section>
+
+<section class="panel" id="p-terminal"><div class="panel-head"><h3>⌨️ TERMINAL</h3><button class="panel-close" onclick="closeTool()">✕</button></div>
+<div id="termOut" class="result dark" style="height:280px;overflow:auto;font-family:'Courier New',monospace">RISZZ-OS v3.1 [MANGA]
+Ketik HELP untuk perintah.
+> _</div>
+<div class="row"><input type="text" id="termIn" placeholder="Ketik perintah..." onkeydown="if(event.key==='Enter')runTerm()" autocomplete="off"><button class="btn green" onclick="runTerm()" style="flex:0 0 auto">RUN</button></div></section>
+
+</main>
+
+<footer>AI RISZZ TOOLS // MANGA EDITION v3.1 // 55 TOOLS<br>ALL-IN-ONE · LOCAL-FIRST · 完全無料</footer>
+
+<script>
+/* ============ NAV & HELPERS ============ */
+function openTool(id){
+  document.getElementById('hero').style.display='none';
+  document.getElementById('searchArea').style.display='none';
+  document.getElementById('toolContainer').style.display='none';
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const p=document.getElementById('p-'+id);
+  if(p){p.classList.add('active');}
+  window.scrollTo({top:0});
+  const init={
+    device:showDevice,todo:renderTodos,notes:loadNote,color:updateColor,
+    gradient:updateGradient,convert:()=>{fillConvUnits();doConvert();},
+    countdown:refreshCDPreview,sketch:initSketch,pixel:initPixel,
+    meme:initMeme,foto:initFoto,fancy:genFancy,zalgo:genZalgo,
+    palette:genPalette,avatar:genAvatar,piano:initPiano,drum:initDrum,
+    tts:initTTS,quote:genQuote,habit:initHabit,chart:renderChart,
+    snake:initSnakePanel,g2048:init2048,ttt:initTTT,rps:initRPS,
+    memory:initMemory,reaction:resetReaction,typing:resetTyping,
+    tweet:renderTweet
+  };
+  if(init[id])setTimeout(()=>{try{init[id]();}catch(e){console.warn(id,e);}},60);
+}
+function closeTool(){
+  document.getElementById('hero').style.display='';
+  document.getElementById('searchArea').style.display='';
+  document.getElementById('toolContainer').style.display='';
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  try{snakeRunning=false;}catch(e){}
+  try{if(smStream)stopSoundMeter();}catch(e){}
+  try{if(currentRec&&currentRec.state!=='inactive')stopScreen();}catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function filterTools(q){
+  q=q.toLowerCase().trim();
+  document.querySelectorAll('.tool').forEach(t=>{
+    const kw=(t.textContent+' '+(t.dataset.keywords||'')).toLowerCase();
+    t.style.display=kw.includes(q)?'':'none';
+  });
+  document.querySelectorAll('.section-title').forEach(s=>{s.style.display=q?'none':'';});
+}
+function copyEl(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const txt=el.value!==undefined?el.value:el.textContent;
+  if(!txt)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>flashEl(el)).catch(()=>fallbackCopy(txt,el));
+  }else{fallbackCopy(txt,el);}
+}
+function fallbackCopy(txt,el){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');flashEl(el);}catch(e){}
+  document.body.removeChild(ta);
+}
+function flashEl(el){
+  const old=el.style.boxShadow;
+  el.style.boxShadow='0 0 0 3px #4a7c59';
+  setTimeout(()=>el.style.boxShadow=old,400);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isSecure(){return window.isSecureContext||location.hostname==='localhost'||location.hostname==='127.0.0.1';}
+function downloadCanvas(canvas,name){
+  const a=document.createElement('a');
+  a.download=name;a.href=canvas.toDataURL('image/png');a.click();
+}
+let sharedAC=null;
+function getAC(){
+  if(!sharedAC){try{sharedAC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(sharedAC&&sharedAC.state==='suspended')sharedAC.resume();
+  return sharedAC;
+}
+
+/* ============ SNAKE ============ */
+let snakeCanvas,snakeCtx,snakeBody,snakeDir,snakeNextDir,snakeFood,snakeScore,snakeHigh,snakeRunning,snakePaused,snakeTimer;
+const SNAKE_CELL=20,SNAKE_W=20,SNAKE_H=20;
+function initSnakePanel(){
+  snakeCanvas=document.getElementById('snakeCanvas');
+  snakeCtx=snakeCanvas.getContext('2d');
+  snakeHigh=parseInt(localStorage.getItem('riszz_snake_high')||'0');
+  document.getElementById('snakeHigh').textContent=snakeHigh;
+  drawSnake();
+  if(!snakeRunning)startSnake();
+}
+function startSnake(){
+  snakeBody=[{x:10,y:10}];snakeDir={x:1,y:0};snakeNextDir={x:1,y:0};
+  snakeScore=0;snakeRunning=true;snakePaused=false;
+  placeSnakeFood();
+  document.getElementById('snakeScore').textContent='0';
+  clearInterval(snakeTimer);snakeTimer=setInterval(tickSnake,110);
+  drawSnake();
+}
+function toggleSnakePause(){if(snakeRunning)snakePaused=!snakePaused;}
+function placeSnakeFood(){
+  let f;
+  do{f={x:Math.floor(Math.random()*SNAKE_W),y:Math.floor(Math.random()*SNAKE_H)};}
+  while(snakeBody.some(s=>s.x===f.x&&s.y===f.y));
+  snakeFood=f;
+}
+function tickSnake(){
+  if(!snakeRunning||snakePaused)return;
+  snakeDir={...snakeNextDir};
+  const head={x:snakeBody[0].x+snakeDir.x,y:snakeBody[0].y+snakeDir.y};
+  if(head.x<0||head.x>=SNAKE_W||head.y<0||head.y>=SNAKE_H){return snakeGameOver();}
+  if(snakeBody.some(s=>s.x===head.x&&s.y===head.y)){return snakeGameOver();}
+  snakeBody.unshift(head);
+  if(head.x===snakeFood.x&&head.y===snakeFood.y){
+    snakeScore+=10;
+    document.getElementById('snakeScore').textContent=snakeScore;
+    if(snakeScore>snakeHigh){
+      snakeHigh=snakeScore;
+      document.getElementById('snakeHigh').textContent=snakeHigh;
+      localStorage.setItem('riszz_snake_high',snakeHigh);
+    }
+    placeSnakeFood();
+  }else snakeBody.pop();
+  drawSnake();
+}
+function snakeGameOver(){
+  snakeRunning=false;clearInterval(snakeTimer);
+  setTimeout(()=>alert('GAME OVER! Score: '+snakeScore),50);
+}
+function drawSnake(){
+  if(!snakeCtx)return;
+  snakeCtx.fillStyle='#f2ebd9';snakeCtx.fillRect(0,0,400,400);
+  snakeCtx.strokeStyle='rgba(20,20,20,.08)';snakeCtx.lineWidth=1;
+  for(let i=0;i<=SNAKE_W;i++){
+    snakeCtx.beginPath();snakeCtx.moveTo(i*SNAKE_CELL,0);snakeCtx.lineTo(i*SNAKE_CELL,400);snakeCtx.stroke();
+    snakeCtx.beginPath();snakeCtx.moveTo(0,i*SNAKE_CELL);snakeCtx.lineTo(400,i*SNAKE_CELL);snakeCtx.stroke();
+  }
+  if(snakeFood){
+    snakeCtx.fillStyle='#c8102e';
+    snakeCtx.beginPath();
+    snakeCtx.arc(snakeFood.x*SNAKE_CELL+SNAKE_CELL/2,snakeFood.y*SNAKE_CELL+SNAKE_CELL/2,SNAKE_CELL/2-2,0,Math.PI*2);
+    snakeCtx.fill();
+  }
+  if(snakeBody){
+    snakeBody.forEach((s,i)=>{
+      snakeCtx.fillStyle=i===0?'#141414':'#3a3530';
+      snakeCtx.fillRect(s.x*SNAKE_CELL+1,s.y*SNAKE_CELL+1,SNAKE_CELL-2,SNAKE_CELL-2);
+    });
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('p-snake')?.classList.contains('active'))return;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){
+    e.preventDefault();
+    const k=e.key.toLowerCase();
+    if((k==='arrowup'||k==='w')&&snakeDir.y!==1)snakeNextDir={x:0,y:-1};
+    else if((k==='arrowdown'||k==='s')&&snakeDir.y!==-1)snakeNextDir={x:0,y:1};
+    else if((k==='arrowleft'||k==='a')&&snakeDir.x!==1)snakeNextDir={x:-1,y:0};
+    else if((k==='arrowright'||k==='d')&&snakeDir.x!==-1)snakeNextDir={x:1,y:0};
+  }
+});
+
+/* ============ 2048 ============ */
+let grid2048,score2048,best2048;
+function init2048(){
+  best2048=parseInt(localStorage.getItem('riszz_2048_best')||'0');
+  document.getElementById('g2048Best').textContent=best2048;
+  grid2048=Array(4).fill().map(()=>Array(4).fill(0));
+  score2048=0;
+  document.getElementById('g2048Score').textContent='0';
+  addTile2048();addTile2048();
+  render2048();
+}
+function addTile2048(){
+  const empty=[];
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(grid2048[i][j]===0)empty.push([i,j]);
+  if(!empty.length)return false;
+  const [i,j]=empty[Math.floor(Math.random()*empty.length)];
+  grid2048[i][j]=Math.random()<0.9?2:4;
+  return true;
+}
+function render2048(){
+  const g=document.getElementById('g2048Grid');
+  g.innerHTML='';
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+    const d=document.createElement('div');
+    d.className='cell';
+    if(grid2048[i][j]>0){d.textContent=grid2048[i][j];d.dataset.v=grid2048[i][j];}
+    g.appendChild(d);
+  }
+  document.getElementById('g2048Score').textContent=score2048;
+  if(score2048>best2048){
+    best2048=score2048;
+    document.getElementById('g2048Best').textContent=best2048;
+    localStorage.setItem('riszz_2048_best',best2048);
+  }
+}
+function move2048(dir){
+  if(!grid2048)return;
+  let moved=false;
+  const mergeLine=(line)=>{
+    let arr=line.filter(v=>v!==0);
+    let merged=[];
+    for(let i=0;i<arr.length;i++){
+      if(i<arr.length-1&&arr[i]===arr[i+1]){merged.push(arr[i]*2);score2048+=arr[i]*2;i++;moved=true;}
+      else merged.push(arr[i]);
+    }
+    while(merged.length<4)merged.push(0);
+    return merged;
+  };
+  if(dir==='left'){for(let i=0;i<4;i++){const r=[...grid2048[i]];const m=mergeLine(r);if(r.join()!==m.join())moved=true;grid2048[i]=m;}}
+  else if(dir==='right'){for(let i=0;i<4;i++){const r=[...grid2048[i]].reverse();const m=mergeLine(r).reverse();if([...grid2048[i]].join()!==m.join())moved=true;grid2048[i]=m;}}
+  else if(dir==='up'){for(let j=0;j<4;j++){const c=grid2048.map(r=>r[j]);const m=mergeLine(c);if(c.join()!==m.join())moved=true;m.forEach((v,i)=>grid2048[i][j]=v);}}
+  else if(dir==='down'){for(let j=0;j<4;j++){const c=grid2048.map(r=>r[j]).reverse();const m=mergeLine(c).reverse();if(grid2048.map(r=>r[j]).join()!==m.join())moved=true;m.forEach((v,i)=>grid2048[i][j]=v);}}
+  if(moved){
+    addTile2048();render2048();
+    if(checkGameOver2048())setTimeout(()=>alert('GAME OVER! Score: '+score2048),100);
+    else if(checkWin2048())setTimeout(()=>alert('🎉 MENANG! Dapat 2048!'),100);
+  }
+}
+function checkGameOver2048(){
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+    if(grid2048[i][j]===0)return false;
+    if(i<3&&grid2048[i][j]===grid2048[i+1][j])return false;
+    if(j<3&&grid2048[i][j]===grid2048[i][j+1])return false;
+  }
+  return true;
+}
+function checkWin2048(){
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(grid2048[i][j]===2048)return true;
+  return false;
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('p-g2048')?.classList.contains('active'))return;
+  const k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){
+    e.preventDefault();
+    if(k==='arrowup'||k==='w')move2048('up');
+    else if(k==='arrowdown'||k==='s')move2048('down');
+    else if(k==='arrowleft'||k==='a')move2048('left');
+    else if(k==='arrowright'||k==='d')move2048('right');
+  }
+});
+
+/* ============ TTT ============ */
+let tttBoard,tttGameOver,tttHard=true;
+function initTTT(){
+  tttBoard=['','','','','','','','',''];tttGameOver=false;
+  document.getElementById('tttStatus').textContent='Kamu X, AI O. Klik mulai!';
+  renderTTT();
+}
+function renderTTT(){
+  const g=document.getElementById('tttBoard');
+  g.innerHTML='';
+  tttBoard.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.textContent=v;
+    if(v==='X')b.className='x';
+    else if(v==='O')b.className='o';
+    b.onclick=()=>clickTTT(i);
+    g.appendChild(b);
+  });
+}
+function clickTTT(i){
+  if(tttGameOver||tttBoard[i]!=='')return;
+  tttBoard[i]='X';renderTTT();
+  if(checkTTT('X')){endTTT('Kamu MENANG! 🎉');return;}
+  if(tttBoard.every(c=>c!=='')){endTTT('SERI!');return;}
+  setTimeout(()=>{
+    const m=tttHard?bestTTT():(()=>{const e=tttBoard.map((v,i)=>v===''?i:-1).filter(i=>i>=0);return e[Math.floor(Math.random()*e.length)];})();
+    if(m!==undefined&&m>=0)tttBoard[m]='O';
+    renderTTT();
+    if(checkTTT('O'))endTTT('AI MENANG! 💀');
+    else if(tttBoard.every(c=>c!==''))endTTT('SERI!');
+  },300);
+}
+function checkTTT(p){
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return L.some(l=>l.every(i=>tttBoard[i]===p));
+}
+function checkTTTStatic(b,p){
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return L.some(l=>l.every(i=>b[i]===p));
+}
+function endTTT(msg){tttGameOver=true;document.getElementById('tttStatus').textContent=msg;}
+function bestTTT(){
+  let bestScore=-Infinity,bestMove=-1;
+  for(let i=0;i<9;i++){
+    if(tttBoard[i]===''){
+      tttBoard[i]='O';
+      const s=minimaxTTT(tttBoard,false,0);
+      tttBoard[i]='';
+      if(s>bestScore){bestScore=s;bestMove=i;}
+    }
+  }
+  return bestMove;
+}
+function minimaxTTT(b,isMax,depth){
+  if(checkTTTStatic(b,'O'))return 10-depth;
+  if(checkTTTStatic(b,'X'))return depth-10;
+  if(b.every(c=>c!==''))return 0;
+  if(isMax){
+    let best=-Infinity;
+    for(let i=0;i<9;i++)if(b[i]===''){b[i]='O';best=Math.max(best,minimaxTTT(b,false,depth+1));b[i]='';}
+    return best;
+  }else{
+    let best=Infinity;
+    for(let i=0;i<9;i++)if(b[i]===''){b[i]='X';best=Math.min(best,minimaxTTT(b,true,depth+1));b[i]='';}
+    return best;
+  }
+}
+function toggleTTTDifficulty(){tttHard=!tttHard;document.getElementById('tttDiffBtn').textContent=tttHard?'HARD':'EASY';}
+
+/* ============ RPS ============ */
+let rpsW=0,rpsL=0,rpsD=0;
+function initRPS(){rpsW=rpsL=rpsD=0;updateRPSScore();}
+function updateRPSScore(){document.getElementById('rpsW').textContent=rpsW;document.getElementById('rpsL').textContent=rpsL;document.getElementById('rpsD').textContent=rpsD;}
+function playRPS(player){
+  const choices=['rock','paper','scissors'];
+  const emoji={rock:'✊',paper:'✋',scissors:'✌️'};
+  const ai=choices[Math.floor(Math.random()*3)];
+  document.getElementById('rpsEmoji').textContent=emoji[ai];
+  let r;
+  if(player===ai){rpsD++;r='SERI! Sama-sama '+player;}
+  else if((player==='rock'&&ai==='scissors')||(player==='paper'&&ai==='rock')||(player==='scissors'&&ai==='paper')){rpsW++;r='🎉 KAMU MENANG!';}
+  else{rpsL++;r='💀 KAMU KALAH!';}
+  document.getElementById('rpsResult').textContent=r+' ('+player+' vs '+ai+')';
+  updateRPSScore();
+}
+
+/* ============ MEMORY ============ */
+let memCards,memFlipped,memMatchedArr,memMoves,memStartTime,memTimer,memLocked;
+function initMemory(){
+  const emojis=['🍎','🍌','🍇','🍓','🍒','🥝','🍑','🍍'];
+  memCards=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  memFlipped=[];memMatchedArr=[];memMoves=0;memLocked=false;
+  memStartTime=Date.now();
+  document.getElementById('memMoves').textContent='0';
+  document.getElementById('memPairs').textContent='0';
+  document.getElementById('memTime').textContent='0';
+  clearInterval(memTimer);
+  memTimer=setInterval(()=>{document.getElementById('memTime').textContent=Math.floor((Date.now()-memStartTime)/1000);},500);
+  renderMemory();
+}
+function renderMemory(){
+  const g=document.getElementById('memGrid');
+  g.innerHTML='';
+  memCards.forEach((e,i)=>{
+    const c=document.createElement('div');
+    c.className='mem-card';
+    if(memMatchedArr.includes(i)){c.classList.add('matched');c.textContent=e;}
+    else if(memFlipped.includes(i)){c.classList.add('flipped');c.textContent=e;}
+    else c.textContent='?';
+    c.onclick=()=>flipMemory(i);
+    g.appendChild(c);
+  });
+}
+function flipMemory(i){
+  if(memLocked||memFlipped.includes(i)||memMatchedArr.includes(i))return;
+  memFlipped.push(i);renderMemory();
+  if(memFlipped.length===2){
+    memLocked=true;memMoves++;
+    document.getElementById('memMoves').textContent=memMoves;
+    const [a,b]=memFlipped;
+    if(memCards[a]===memCards[b]){
+      memMatchedArr.push(a,b);
+      document.getElementById('memPairs').textContent=memMatchedArr.length/2;
+      memFlipped=[];memLocked=false;renderMemory();
+      if(memMatchedArr.length===16){
+        clearInterval(memTimer);
+        setTimeout(()=>alert(`🎉 MENANG! ${memMoves} moves, ${Math.floor((Date.now()-memStartTime)/1000)}s`),200);
+      }
+    }else{
+      setTimeout(()=>{memFlipped=[];memLocked=false;renderMemory();},800);
+    }
+  }
+}
+
+/* ============ REACTION ============ */
+let reactionState='idle',reactionStart=0,reactionTimeout;
+function resetReaction(){
+  reactionState='idle';clearTimeout(reactionTimeout);
+  const box=document.getElementById('reactionBox');
+  box.className='';box.textContent='KLIK UNTUK MULAI';
+  document.getElementById('reactionBest').textContent=(localStorage.getItem('riszz_reaction_best')||'-')+' ms';
+}
+function clickReaction(){
+  const box=document.getElementById('reactionBox');
+  if(reactionState==='idle'){
+    reactionState='waiting';box.className='';box.textContent='TUNGGU...';
+    reactionTimeout=setTimeout(()=>{
+      reactionState='ready';box.className='ready';box.textContent='KLIK SEKARANG!';
+      reactionStart=performance.now();
+    },1500+Math.random()*2000);
+  }else if(reactionState==='waiting'){
+    clearTimeout(reactionTimeout);reactionState='idle';
+    box.textContent='KELAMU! Klik untuk coba lagi.';
+  }else if(reactionState==='ready'){
+    const ms=Math.round(performance.now()-reactionStart);
+    reactionState='idle';
+    box.textContent=`⚡ ${ms} ms! Klik untuk main lagi.`;
+    const best=parseInt(localStorage.getItem('riszz_reaction_best')||'999999');
+    if(ms<best){
+      localStorage.setItem('riszz_reaction_best',ms);
+      document.getElementById('reactionBest').textContent=ms+' ms 🏆';
+    }
+  }
+}
+
+/* ============ TYPING ============ */
+const typingTexts=[
+  'Programmer handal bukan yang tahu semua hal, tapi yang tahu cara mencari solusi terbaik untuk masalah yang dihadapi.',
+  'Kesuksesan bukan tentang seberapa cepat kamu sampai, tapi tentang seberapa jauh kamu bisa bertahan ketika jalan terasa berat.',
+  'Belajar pemrograman seperti belajar bahasa baru, butuh konsistensi, kesabaran, dan banyak latihan setiap hari.',
+  'Kreativitas adalah kemampuan untuk menghubungkan hal-hal yang terlihat tidak berhubungan menjadi sesuatu yang bermakna.'
+];
+let typingTarget,typingStart,typingTimer,typingActive;
+function startTyping(){
+  typingTarget=typingTexts[Math.floor(Math.random()*typingTexts.length)];
+  typingActive=true;typingStart=Date.now();
+  document.getElementById('typingText').textContent=typingTarget;
+  const inp=document.getElementById('typingInput');
+  inp.value='';inp.disabled=false;inp.focus();
+  document.getElementById('typeWPM').textContent='0';
+  document.getElementById('typeAcc').textContent='100';
+  document.getElementById('typeTime').textContent='0';
+  clearInterval(typingTimer);
+  typingTimer=setInterval(()=>{document.getElementById('typeTime').textContent=Math.floor((Date.now()-typingStart)/1000);},300);
+}
+function resetTyping(){
+  typingActive=false;clearInterval(typingTimer);
+  document.getElementById('typingText').textContent='Klik START untuk memulai...';
+  const inp=document.getElementById('typingInput');
+  inp.value='';inp.disabled=true;
+  document.getElementById('typeWPM').textContent='0';
+  document.getElementById('typeAcc').textContent='100';
+  document.getElementById('typeTime').textContent='0';
+}
+function checkTyping(){
+  if(!typingActive)return;
+  const typed=document.getElementById('typingInput').value;
+  const elapsed=(Date.now()-typingStart)/1000;
+  const correctChars=typed.split('').filter((c,i)=>c===typingTarget[i]).length;
+  const acc=typed.length?Math.round(correctChars/typed.length*100):100;
+  const wpm=elapsed>0?Math.round((typed.length/5)/(elapsed/60)):0;
+  document.getElementById('typeWPM').textContent=wpm;
+  document.getElementById('typeAcc').textContent=acc;
+  if(typed===typingTarget){
+    typingActive=false;clearInterval(typingTimer);
+    document.getElementById('typingText').textContent=`✅ SELESAI! ${wpm} WPM, ${acc}% akurasi, ${Math.floor(elapsed)}s`;
+    document.getElementById('typingInput').disabled=true;
+  }
+}
+
+/* ============ SKETCH ============ */
+let sketchCtx,sketchDrawing=false,sketchEraser=false,sketchLast;
+function initSketch(){
+  const c=document.getElementById('sketchCanvas');
+  sketchCtx=c.getContext('2d');
+  if(!sketchCtx._inited){
+    sketchCtx._inited=true;
+    sketchCtx.fillStyle='#faf6ea';sketchCtx.fillRect(0,0,c.width,c.height);
+    c.addEventListener('pointerdown',e=>{sketchDrawing=true;sketchLast=getPos(c,e);c.setPointerCapture(e.pointerId);});
+    c.addEventListener('pointermove',e=>{if(!sketchDrawing)return;const p=getPos(c,e);drawSketchLine(sketchLast,p);sketchLast=p;});
+    c.addEventListener('pointerup',()=>{sketchDrawing=false;});
+    c.addEventListener('pointercancel',()=>{sketchDrawing=false;});
+  }
+}
+function getPos(c,e){
+  const r=c.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(c.width/r.width),y:(e.clientY-r.top)*(c.height/r.height)};
+}
+function drawSketchLine(a,b){
+  sketchCtx.lineCap='round';sketchCtx.lineJoin='round';
+  sketchCtx.lineWidth=parseInt(document.getElementById('sketchSize').value);
+  sketchCtx.strokeStyle=sketchEraser?'#faf6ea':document.getElementById('sketchColor').value;
+  sketchCtx.beginPath();sketchCtx.moveTo(a.x,a.y);sketchCtx.lineTo(b.x,b.y);sketchCtx.stroke();
+}
+function clearSketch(){
+  const c=document.getElementById('sketchCanvas');
+  sketchCtx.fillStyle='#faf6ea';sketchCtx.fillRect(0,0,c.width,c.height);
+}
+function toggleEraser(){
+  sketchEraser=!sketchEraser;
+  document.getElementById('eraserBtn').textContent='ERASER: '+(sketchEraser?'ON':'OFF');
+}
+function downloadSketch(){downloadCanvas(document.getElementById('sketchCanvas'),'sketch-'+Date.now()+'.png');}
+
+/* ============ PIXEL ART ============ */
+let pixelData=[],pixelEraserMode=false,pixelInited=false;
+function initPixel(){
+  if(pixelInited)return;
+  pixelInited=true;
+  pixelData=Array(256).fill('#faf6ea');
+  const g=document.getElementById('pixelGrid');
+  g.innerHTML='';
+  for(let i=0;i<256;i++){
+    const d=document.createElement('div');
+    d.style.cssText='aspect-ratio:1;background:'+pixelData[i]+';cursor:pointer';
+    d.dataset.idx=i;
+    let isDown=false;
+    d.addEventListener('pointerdown',e=>{isDown=true;e.preventDefault();paintPixel(i);});
+    d.addEventListener('pointerenter',()=>{if(isDown)paintPixel(i);});
+    d.addEventListener('pointerup',()=>{isDown=false;});
+    d.addEventListener('pointerleave',()=>{isDown=false;});
+    g.appendChild(d);
+  }
+  document.addEventListener('pointerup',()=>{document.querySelectorAll('#pixelGrid div').forEach(x=>x._down=false);});
+}
+function paintPixel(i){
+  const color=pixelEraserMode?'#faf6ea':document.getElementById('pixelColor').value;
+  pixelData[i]=color;
+  const el=document.querySelector(`#pixelGrid div[data-idx="${i}"]`);
+  if(el)el.style.background=color;
+}
+function togglePixelEraser(){
+  pixelEraserMode=!pixelEraserMode;
+  document.getElementById('pixelEraser').textContent=pixelEraserMode?'ERASER ON':'ERASER';
+}
+function clearPixel(){
+  pixelData=Array(256).fill('#faf6ea');
+  document.querySelectorAll('#pixelGrid div').forEach(d=>d.style.background='#faf6ea');
+}
+function downloadPixel(){
+  const c=document.createElement('canvas');
+  c.width=512;c.height=512;
+  const x=c.getContext('2d');
+  for(let i=0;i<256;i++){
+    x.fillStyle=pixelData[i];
+    x.fillRect((i%16)*32,Math.floor(i/16)*32,32,32);
+  }
+  downloadCanvas(c,'pixel-art-'+Date.now()+'.png');
+}
+
+/* ============ MEME ============ */
+let memeImg=null;
+function initMeme(){renderMeme();}
+function loadMeme(){
+  const f=document.getElementById('memeFile').files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const im=new Image();
+    im.onload=()=>{memeImg=im;renderMeme();};
+    im.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+function renderMeme(){
+  const c=document.getElementById('memeCanvas');
+  const x=c.getContext('2d');
+  x.fillStyle='#141414';x.fillRect(0,0,c.width,c.height);
+  if(memeImg){
+    const s=Math.min(c.width/memeImg.width,c.height/memeImg.height);
+    const w=memeImg.width*s,h=memeImg.height*s;
+    x.drawImage(memeImg,(c.width-w)/2,(c.height-h)/2,w,h);
+  }else{
+    x.fillStyle='#3a3530';
+    x.font='20px Georgia';
+    x.textAlign='center';
+    x.fillText('Upload gambar dulu',c.width/2,c.height/2);
+  }
+  x.font='bold 42px Impact, Arial Black, sans-serif';
+  x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=6;
+  const top=document.getElementById('memeTop').value.toUpperCase();
+  const bot=document.getElementById('memeBottom').value.toUpperCase();
+  x.strokeText(top,c.width/2,60);x.fillText(top,c.width/2,60);
+  x.strokeText(bot,c.width/2,c.height-30);x.fillText(bot,c.width/2,c.height-30);
+}
+function downloadMeme(){downloadCanvas(document.getElementById('memeCanvas'),'meme-'+Date.now()+'.png');}
+
+/* ============ FOTO FILTER ============ */
+let fotoImg=null;
+function initFoto(){}
+function loadFoto(){
+  const f=document.getElementById('fotoFile').files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const im=new Image();
+    im.onload=()=>{fotoImg=im;renderFoto();};
+    im.src=e.target.result;
+  };
+  r.readAsDataURL(f);
+}
+function renderFoto(){
+  const c=document.getElementById('fotoCanvas');
+  const x=c.getContext('2d');
+  if(!fotoImg){
+    c.width=500;c.height=300;
+    x.fillStyle='#faf6ea';x.fillRect(0,0,500,300);
+    x.fillStyle='#3a3530';x.font='20px Georgia';x.textAlign='center';
+    x.fillText('Upload gambar dulu',250,150);
+    return;
+  }
+  c.width=fotoImg.width;c.height=fotoImg.height;
+  x.drawImage(fotoImg,0,0);
+  const filter=document.getElementById('fotoFilter').value;
+  const int=parseInt(document.getElementById('fotoIntensity').value)/100;
+  const filters={
+    none:'',grayscale:`grayscale(${int*100}%)`,sepia:`sepia(${int*100}%)`,
+    invert:`invert(${Math.min(int,1)*100}%)`,blur:`blur(${int*5}px)`,
+    brightness:`brightness(${1+int*0.5})`,contrast:`contrast(${1+int*0.5})`,
+    saturate:`saturate(${1+int*2})`,hue:`hue-rotate(${int*180}deg)`,
+    vintage:'sepia(.5) contrast(1.2) brightness(.9)',
+    cool:'hue-rotate(180deg) saturate(1.3)',
+    warm:'sepia(.3) saturate(1.3) hue-rotate(-10deg)'
+  };
+  x.filter=filters[filter]||'';
+  x.clearRect(0,0,c.width,c.height);
+  x.drawImage(fotoImg,0,0);
+  x.filter='none';
+}
+function downloadFoto(){
+  if(!fotoImg){alert('Upload gambar dulu');return;}
+  downloadCanvas(document.getElementById('fotoCanvas'),'foto-'+Date.now()+'.png');
+}
+
+/* ============ FANCY TEXT ============ */
+const fancyStyles=[
+  {name:'Bold Serif',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const maps=['𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Italic',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const maps=['𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Script',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const maps=['𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Double',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const maps=['𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Mono',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    const maps=['𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Circled',fn:s=>s.split('').map(c=>{
+    const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const maps=['ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪①②③④⑤⑥⑦⑧⑨'];
+    const idx=chars.indexOf(c);
+    if(idx>=0)return[...maps[0]][idx];
+    return c;
+  }).join('')},
+  {name:'Wide',fn:s=>s.split('').map(c=>c===' '?'　':c).join('')},
+  {name:'Upside',fn:s=>s.split('').reverse().map(c=>({'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ','k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ','u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z'}[c.toLowerCase()]||c)).join('')}
+];
+function genFancy(){
+  const t=document.getElementById('fancyIn').value;
+  const out=document.getElementById('fancyOut');
+  if(!t){out.innerHTML='Ketik teks dulu.';return;}
+  out.innerHTML='';
+  fancyStyles.forEach(st=>{
+    const converted=st.fn(t);
+    const div=document.createElement('div');
+    div.className='fancy-out';
+    div.innerHTML=`<div class="fancy-label">${st.name}</div><div>${escapeHtml(converted)}</div>`;
+    div.onclick=()=>{
+      navigator.clipboard.writeText(converted).then(()=>{
+        div.style.background='#e6dcc4';
+        setTimeout(()=>div.style.background='',400);
+      }).catch(()=>{});
+    };
+    out.appendChild(div);
+  });
+}
+
+/* ============ ZALGO ============ */
+const zalgoUp=['̍','̎','̄','̅','̿','̑','̆','̐','͒','͗','͑','̇','̈','̊','͂','̓','̈́','͊','͋','͌','̃','̂','̌','͐','̀','́','̋','̏','̒','̓','̔','̽','̉','ͣ','ͤ','ͥ','ͦ','ͧ','ͨ','ͩ','ͪ','ͫ','ͬ','ͭ','ͮ','ͯ','̾','͛','͆','̚'];
+const zalgoDown=['̖','̗','̘','̙','̜','̝','̞','̟','̠','̤','̥','̦','̩','̪','̫','̬','̭','̮','̯','̰','̱','̲','̳','̹','̺','̻','̼','ͅ','͇','͈','͉','͍','͎','͓','͔','͕','͖','͙','͚','̣'];
+function genZalgo(){
+  const t=document.getElementById('zalgoIn').value;
+  const int=parseInt(document.getElementById('zalgoInt').value);
+  const r=t.split('').map(c=>{
+    let x=c;
+    for(let i=0;i<int;i++)x+=zalgoUp[Math.floor(Math.random()*zalgoUp.length)];
+    for(let i=0;i<int;i++)x+=zalgoDown[Math.floor(Math.random()*zalgoDown.length)];
+    return x;
+  }).join('');
+  document.getElementById('zalgoOut').textContent=r;
+}
+
+/* ============ PALETTE ============ */
+function genPalette(){
+  const base=document.getElementById('paletteBase').value;
+  const mode=document.getElementById('paletteMode').value;
+  const [r,g,b]=hexToRgb(base);
+  const [h,s,l]=rgbToHsl(r,g,b);
+  let colors=[];
+  if(mode==='analogous')colors=[-30,-15,0,15,30].map(d=>hslToHex((h+d+360)%360,s,l));
+  else if(mode==='complementary')colors=[0,0,180,180,0].map((d,i)=>hslToHex((h+d)%360,s,i===4?Math.max(10,l-10):l));
+  else if(mode==='triadic')colors=[0,120,240,0,120].map((d,i)=>hslToHex((h+d)%360,s,i>=3?Math.max(10,l-10):l));
+  else if(mode==='tetradic')colors=[0,90,180,270,0].map((d,i)=>hslToHex((h+d)%360,s,i===4?Math.max(10,l-10):l));
+  else colors=[-20,-10,0,10,20].map(d=>hslToHex(h,s,Math.max(10,Math.min(90,l+d))));
+  const out=document.getElementById('paletteOut');
+  const codes=document.getElementById('paletteCodes');
+  out.innerHTML='';
+  colors.forEach(c=>{
+    const d=document.createElement('div');
+    d.style.cssText=`background:${c};height:80px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;display:grid;place-items:end center;padding:4px;color:${isLight(c)?'#141414':'#faf6ea'};font-size:9px;font-weight:900`;
+    d.textContent=c.toUpperCase();
+    d.onclick=()=>{navigator.clipboard.writeText(c).then(()=>{codes.textContent='✓ Copied: '+c.toUpperCase();}).catch(()=>{});};
+    out.appendChild(d);
+  });
+  codes.textContent='Klik swatch untuk copy HEX';
+}
+function isLight(hex){const[r,g,b]=hexToRgb(hex);return (r*299+g*587+b*114)/1000>128;}
+function hexToRgb(hex){return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];}
+function rgbToHsl(r,g,b){
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b);
+  let h,s,l=(max+min)/2;
+  if(max===min){h=s=0;}
+  else{const d=max-min;s=l>0.5?d/(2-max-min):d/(max+min);
+    switch(max){case r:h=(g-b)/d+(g<b?6:0);break;case g:h=(b-r)/d+2;break;case b:h=(r-g)/d+4;break;}
+    h*=60;}
+  return [Math.round(h),Math.round(s*100),Math.round(l*100)];
+}
+function hslToRgb(h,s,l){
+  h/=360;s/=100;l/=100;
+  if(s===0){const v=Math.round(l*255);return[v,v,v];}
+  const hue2rgb=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;};
+  const q=l<0.5?l*(1+s):l+s-l*s;
+  const p=2*l-q;
+  return [Math.round(hue2rgb(p,q,h+1/3)*255),Math.round(hue2rgb(p,q,h)*255),Math.round(hue2rgb(p,q,h-1/3)*255)];
+}
+function hslToHex(h,s,l){return '#'+hslToRgb(h,s,l).map(x=>x.toString(16).padStart(2,'0')).join('');}
+
+/* ============ AVATAR ============ */
+function genAvatar(){
+  const seed=document.getElementById('avatarSeed').value||String(Math.random());
+  const c=document.getElementById('avatarCanvas');
+  const x=c.getContext('2d');
+  const size=8,px=240/size;
+  let h=0;
+  for(let i=0;i<seed.length;i++)h=((h<<5)-h)+seed.charCodeAt(i),h|=0;
+  const rnd=()=>{h=Math.imul(h^h>>>16,0x45d9f3b);h=Math.imul(h^h>>>16,0x45d9f3b);h^=h>>>16;return (h>>>0)/4294967296;};
+  const hue=Math.floor(rnd()*360);
+  x.fillStyle='#faf6ea';x.fillRect(0,0,240,240);
+  x.fillStyle=`hsl(${hue},60%,40%)`;
+  for(let i=0;i<size;i++)for(let j=0;j<size/2;j++){
+    if(rnd()>0.5){
+      x.fillRect(i*px,j*px,px,px);
+      x.fillRect((size-1-i)*px,j*px,px,px);
+    }
+  }
+}
+function downloadAvatar(){downloadCanvas(document.getElementById('avatarCanvas'),'avatar-'+Date.now()+'.png');}
+
+/* ============ PIANO ============ */
+const pianoNotes=[
+  {n:'C',f:261.63,black:false},{n:'C#',f:277.18,black:true},{n:'D',f:293.66,black:false},
+  {n:'D#',f:311.13,black:true},{n:'E',f:329.63,black:false},{n:'F',f:349.23,black:false},
+  {n:'F#',f:369.99,black:true},{n:'G',f:392.00,black:false},{n:'G#',f:415.30,black:true},
+  {n:'A',f:440.00,black:false},{n:'A#',f:466.16,black:true},{n:'B',f:493.88,black:false},
+  {n:'C5',f:523.25,black:false}
+];
+let pianoInited=false;
+function initPiano(){
+  if(pianoInited)return;
+  pianoInited=true;
+  const g=document.getElementById('pianoKeys');
+  g.innerHTML='';
+  let whiteCount=0;
+  pianoNotes.forEach(note=>{
+    if(!note.black)whiteCount++;
+  });
+  pianoNotes.forEach((note,i)=>{
+    const k=document.createElement('div');
+    k.className='piano-key'+(note.black?' black':'');
+    if(note.black){
+      const whiteBefore=pianoNotes.slice(0,i).filter(n=>!n.black).length;
+      k.style.left=`calc(${whiteBefore*(100/8)}% - 4%)`;
+    }
+    k.textContent=note.n;
+    k.dataset.freq=note.f;
+    k.onpointerdown=e=>{e.preventDefault();playPianoKey(k);};
+    g.appendChild(k);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('p-piano')?.classList.contains('active'))return;
+    const map={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12};
+    const idx=map[e.key.toLowerCase()];
+    if(idx!==undefined){
+      const keys=document.querySelectorAll('.piano-key');
+      if(keys[idx])playPianoKey(keys[idx]);
+    }
+  });
+}
+function playPianoKey(el){
+  const ac=getAC();if(!ac)return;
+  const f=parseFloat(el.dataset.freq);
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0.001,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.3,ac.currentTime+0.01);
+  g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.8);
+  o.connect(g);g.connect(ac.destination);
+  o.start();o.stop(ac.currentTime+0.85);
+  el.classList.add('active');
+  document.getElementById('pianoInfo').textContent=`Playing: ${el.textContent} (${f.toFixed(2)} Hz)`;
+  setTimeout(()=>el.classList.remove('active'),150);
+}
+
+/* ============ DRUM ============ */
+const drumPads=[
+  {n:'KICK',key:'1',type:'kick'},{n:'SNARE',key:'2',type:'snare'},
+  {n:'HIHAT',key:'3',type:'hihat'},{n:'OPEN',key:'4',type:'openhat'},
+  {n:'CLAP',key:'5',type:'clap'},{n:'TOM L',key:'6',type:'tomlow'},
+  {n:'TOM M',key:'7',type:'tommid'},{n:'TOM H',key:'8',type:'tomhigh'}
+];
+let drumInited=false;
+function initDrum(){
+  if(drumInited)return;
+  drumInited=true;
+  const g=document.getElementById('drumGrid');
+  g.innerHTML='';
+  drumPads.forEach(p=>{
+    const b=document.createElement('div');
+    b.className='drum-pad';
+    b.innerHTML=`${p.n}<br><small style="font-size:10px">[${p.key}]</small>`;
+    b.onpointerdown=e=>{e.preventDefault();playDrum(p.type,b);};
+    g.appendChild(b);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('p-drum')?.classList.contains('active'))return;
+    const pad=drumPads.find(p=>p.key===e.key);
+    if(pad){
+      const pads=document.querySelectorAll('.drum-pad');
+      const idx=drumPads.indexOf(pad);
+      playDrum(pad.type,pads[idx]);
+    }
+  });
+}
+function playDrum(type,el){
+  const ac=getAC();if(!ac)return;
+  const t=ac.currentTime;
+  if(type==='kick'){
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.setValueAtTime(150,t);
+    o.frequency.exponentialRampToValueAtTime(40,t+0.15);
+    g.gain.setValueAtTime(1,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.4);
+    o.connect(g);g.connect(ac.destination);
+    o.start(t);o.stop(t+0.5);
+  }else if(type==='snare'||type==='clap'){
+    const buf=ac.createBuffer(1,ac.sampleRate*0.2,ac.sampleRate);
+    const data=buf.getChannelData(0);
+    for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/ac.sampleRate*20);
+    const src=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();
+    src.buffer=buf;
+    f.type='highpass';f.frequency.value=type==='clap'?1000:1500;
+    g.gain.setValueAtTime(0.7,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+    src.connect(f);f.connect(g);g.connect(ac.destination);
+    src.start(t);
+  }else if(type==='hihat'||type==='openhat'){
+    const buf=ac.createBuffer(1,ac.sampleRate*(type==='openhat'?0.4:0.08),ac.sampleRate);
+    const data=buf.getChannelData(0);
+    const len=data.length;
+    for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/len*(type==='openhat'?5:15));
+    const src=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();
+    src.buffer=buf;
+    f.type='highpass';f.frequency.value=7000;
+    g.gain.setValueAtTime(0.4,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+(type==='openhat'?0.3:0.08));
+    src.connect(f);f.connect(g);g.connect(ac.destination);
+    src.start(t);
+  }else if(type.startsWith('tom')){
+    const freqs={tomlow:100,tommid:150,tomhigh:220};
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.setValueAtTime(freqs[type],t);
+    o.frequency.exponentialRampToValueAtTime(freqs[type]*0.5,t+0.3);
+    g.gain.setValueAtTime(0.7,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+    o.connect(g);g.connect(ac.destination);
+    o.start(t);o.stop(t+0.4);
+  }
+  if(el){
+    el.classList.add('hit');
+    document.getElementById('drumInfo').textContent=`Playing: ${type.toUpperCase()}`;
+    setTimeout(()=>el.classList.remove('hit'),100);
+  }
+}
+
+/* ============ SOUND METER ============ */
+let smStream=null,smAnalyser=null,smDataArray=null,smRAF=null;
+async function startSoundMeter(){
+  if(!isSecure()){document.getElementById('smStatus').textContent='❌ Butuh HTTPS/localhost.';return;}
+  try{
+    smStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const ac=getAC();
+    const src=ac.createMediaStreamSource(smStream);
+    smAnalyser=ac.createAnalyser();
+    smAnalyser.fftSize=256;
+    src.connect(smAnalyser);
+    smDataArray=new Uint8Array(smAnalyser.frequencyBinCount);
+    document.getElementById('smStatus').textContent='🔴 Mengukur...';
+    drawSoundMeter();
+  }catch(e){document.getElementById('smStatus').textContent='❌ '+e.message;}
+}
+function drawSoundMeter(){
+  const c=document.getElementById('smCanvas');
+  const x=c.getContext('2d');
+  smAnalyser.getByteFrequencyData(smDataArray);
+  let sum=0;
+  for(let i=0;i<smDataArray.length;i++)sum+=smDataArray[i];
+  const avg=sum/smDataArray.length;
+  x.fillStyle='#141414';x.fillRect(0,0,c.width,c.height);
+  const barW=c.width/smDataArray.length;
+  for(let i=0;i<smDataArray.length;i++){
+    const h=(smDataArray[i]/255)*c.height*0.9;
+    const hue=200-smDataArray[i]/255*200;
+    x.fillStyle=`hsl(${hue},80%,55%)`;
+    x.fillRect(i*barW,c.height-h,barW-1,h);
+  }
+  x.fillStyle='#f2ebd9';x.font='bold 12px Georgia';
+  x.fillText('Level: '+Math.round(avg*100/255)+'%',10,20);
+  smRAF=requestAnimationFrame(drawSoundMeter);
+}
+function stopSoundMeter(){
+  if(smRAF)cancelAnimationFrame(smRAF);
+  if(smStream){smStream.getTracks().forEach(t=>t.stop());smStream=null;}
+  document.getElementById('smStatus').textContent='Senter dimatikan.';
+}
+
+/* ============ TTS ============ */
+function initTTS(){
+  const sel=document.getElementById('ttsVoice');
+  if(!('speechSynthesis' in window)){sel.innerHTML='<option>Tidak didukung</option>';return;}
+  const loadVoices=()=>{
+    sel.innerHTML='';
+    const voices=speechSynthesis.getVoices();
+    voices.forEach(v=>{
+      const o=document.createElement('option');
+      o.value=v.name;o.textContent=`${v.name} (${v.lang})`;
+      sel.appendChild(o);
+    });
+  };
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
+function speakTTS(){
+  if(!('speechSynthesis' in window)){alert('TTS tidak didukung');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(document.getElementById('ttsIn').value);
+  const v=speechSynthesis.getVoices().find(x=>x.name===document.getElementById('ttsVoice').value);
+  if(v)u.voice=v;
+  u.rate=parseFloat(document.getElementById('ttsRate').value);
+  u.pitch=parseFloat(document.getElementById('ttsPitch').value);
+  speechSynthesis.speak(u);
+}
+function stopTTS(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+
+/* ============ TWITTER CARD ============ */
+function renderTweet(){
+  document.getElementById('tweetNameOut').textContent=document.getElementById('tweetName').value;
+  document.getElementById('tweetHandleOut').textContent='@'+document.getElementById('tweetHandle').value;
+  document.getElementById('tweetTextOut').textContent=document.getElementById('tweetText').value;
+  document.getElementById('tweetLikesOut').textContent=document.getElementById('tweetLikes').value;
+}
+function downloadTweet(){
+  const card=document.getElementById('tweetPreview');
+  const c=document.createElement('canvas');
+  c.width=520;c.height=300;
+  const x=c.getContext('2d');
+  x.fillStyle='#faf6ea';x.fillRect(0,0,520,300);
+  x.fillStyle='#141414';x.font='bold 16px Georgia';
+  x.fillText(document.getElementById('tweetName').value,70,45);
+  x.font='14px Georgia';x.fillStyle='#7a7268';
+  x.fillText('@'+document.getElementById('tweetHandle').value,70,65);
+  x.fillStyle='#c8102e';x.beginPath();x.arc(40,45,20,0,Math.PI*2);x.fill();
+  x.fillStyle='#faf6ea';x.font='bold 20px Georgia';x.textAlign='center';
+  x.fillText('R',40,52);x.textAlign='left';
+  x.fillStyle='#141414';x.font='17px Georgia';
+  const text=document.getElementById('tweetText').value;
+  const words=text.split(' ');
+  let line='',y=110;
+  words.forEach(w=>{
+    if((line+' '+w).length>42){x.fillText(line,20,y);y+=26;line=w;}
+    else line=line?line+' '+w:w;
+  });
+  if(line)x.fillText(line,20,y);
+  x.fillStyle='#7a7268';x.font='13px Georgia';
+  x.fillText('💬 24    🔁 89    ❤️ '+document.getElementById('tweetLikes').value,20,270);
+  downloadCanvas(c,'tweet-'+Date.now()+'.png');
+}
+
+/* ============ QUOTE ============ */
+const quotes=[
+  {t:'Kehidupan itu seperti manga, kamu harus terus membalik halaman untuk tahu kelanjutannya.',a:'- Unknown'},
+  {t:'Jangan menyerah pada mimpi, karena mimpi adalah awal dari kenyataan.',a:'- Rissz'},
+  {t:'Kegagalan adalah awal dari kesuksesan yang lebih besar.',a:'- Anonymous'},
+  {t:'Tidak ada yang mustahil jika kamu benar-benar percaya dan berusaha.',a:'- Naruto'},
+  {t:'Kekuatan sejati bukan dari otot, tapi dari hati yang tidak pernah menyerah.',a:'- Luffy'},
+  {t:'Lebih baik mati berjuang daripada hidup sebagai pecundang.',a:'- Eren'},
+  {t:'Orang yang bisa tersenyum meski dalam kesulitan adalah orang yang kuat.',a:'- Tanjiro'},
+  {t:'Setiap hari adalah kesempatan baru untuk menjadi lebih baik.',a:'- Unknown'},
+  {t:'Kesabaran adalah kunci dari segala keberhasilan.',a:'- Japanese Proverb'},
+  {t:'Belajarlah dari masa lalu, hiduplah untuk masa kini, berharaplah untuk masa depan.',a:'- Anime Quote'}
+];
+function genQuote(){
+  const q=quotes[Math.floor(Math.random()*quotes.length)];
+  document.getElementById('quoteText').textContent=q.t;
+  document.getElementById('quoteAuthor').textContent=q.a;
+}
+function copyQuote(){
+  const t=document.getElementById('quoteText').textContent;
+  const a=document.getElementById('quoteAuthor').textContent;
+  navigator.clipboard.writeText(`"${t}" ${a}`).then(()=>alert('Quote copied!')).catch(()=>{});
+}
+function downloadQuote(){
+  const c=document.createElement('canvas');
+  c.width=600;c.height=400;
+  const x=c.getContext('2d');
+  x.fillStyle='#faf6ea';x.fillRect(0,0,600,400);
+  x.strokeStyle='#141414';x.lineWidth=4;x.strokeRect(15,15,570,370);
+  x.fillStyle='#c8102e';x.font='bold 100px Georgia';x.fillText('「',30,120);
+  x.fillStyle='#141414';x.font='italic 20px Georgia';
+  const text=document.getElementById('quoteText').textContent;
+  const words=text.split(' ');
+  let line='',y=170;
+  words.forEach(w=>{
+    if((line+' '+w).length>35){x.fillText(line,50,y);y+=30;line=w;}
+    else line=line?line+' '+w:w;
+  });
+  if(line)x.fillText(line,50,y);
+  x.fillStyle='#c8102e';x.font='bold 16px Georgia';x.textAlign='right';
+  x.fillText(document.getElementById('quoteAuthor').textContent,550,360);
+  downloadCanvas(c,'quote-'+Date.now()+'.png');
+}
+
+/* ============ HABIT ============ */
+function initHabit(){
+  const saved=JSON.parse(localStorage.getItem('riszz_habit')||'{"name":"","days":[]}');
+  document.getElementById('habitName').value=saved.name||'';
+  const days=saved.days||Array(30).fill(false);
+  const table=document.getElementById('habitTable');
+  table.innerHTML='';
+  const header=document.createElement('tr');
+  header.innerHTML='<th>Hari</th>';
+  for(let i=1;i<=10;i++)header.innerHTML+=`<th>${i}</th>`;
+  table.appendChild(header);
+  for(let row=0;row<3;row++){
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="day-num">${row*10+1}-${row*10+10}</td>`;
+    for(let i=0;i<10;i++){
+      const idx=row*10+i;
+      const td=document.createElement('td');
+      const cb=document.createElement('input');
+      cb.type='checkbox';cb.checked=days[idx];cb.onchange=()=>saveHabit(idx,cb.checked);
+      td.appendChild(cb);tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+}
+function saveHabit(idx,val){
+  const saved=JSON.parse(localStorage.getItem('riszz_habit')||'{"name":"","days":[]}');
+  if(!saved.days)saved.days=Array(30).fill(false);
+  saved.days[idx]=val;
+  localStorage.setItem('riszz_habit',JSON.stringify(saved));
+}
+function saveHabitName(){
+  const saved=JSON.parse(localStorage.getItem('riszz_habit')||'{"name":"","days":[]}');
+  saved.name=document.getElementById('habitName').value;
+  localStorage.setItem('riszz_habit',JSON.stringify(saved));
+}
+function resetHabit(){
+  if(!confirm('Reset habit tracker?'))return;
+  localStorage.removeItem('riszz_habit');
+  initHabit();
+}
+
+/* ============ CHART ============ */
+function renderChart(){
+  const c=document.getElementById('chartCanvas');
+  const x=c.getContext('2d');
+  x.fillStyle='#faf6ea';x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle='#141414';x.lineWidth=2;
+  x.strokeRect(60,20,c.width-80,c.height-80);
+  const data=document.getElementById('chartData').value.split('\n').filter(l=>l.trim()).map(l=>{
+    const parts=l.split(',');
+    return {label:parts[0]?.trim()||'',value:parseFloat(parts[1])||0};
+  });
+  if(!data.length)return;
+  const maxV=Math.max(...data.map(d=>d.value));
+  const barW=(c.width-100)/data.length-10;
+  data.forEach((d,i)=>{
+    const h=(d.value/maxV)*(c.height-120);
+    const bx=70+i*(barW+10);
+    const by=c.height-60-h;
+    x.fillStyle='#c8102e';
+    x.fillRect(bx,by,barW,h);
+    x.strokeStyle='#141414';x.strokeRect(bx,by,barW,h);
+    x.fillStyle='#141414';x.font='bold 12px Georgia';x.textAlign='center';
+    x.fillText(d.value,bx+barW/2,by-8);
+    x.save();
+    x.translate(bx+barW/2,c.height-40);
+    x.rotate(-Math.PI/6);
+    x.fillText(d.label,0,0);
+    x.restore();
+  });
+}
+function downloadChart(){downloadCanvas(document.getElementById('chartCanvas'),'chart-'+Date.now()+'.png');}
+
+/* ============ CALCULATOR ============ */
+function calculate(){
+  const s=document.getElementById('calcIn').value.trim();
+  const out=document.getElementById('calcOut');
+  if(!s){out.textContent='Masukkan ekspresi.';return;}
+  if(!/^[0-9+\-*/().%\s]+$/.test(s)){out.textContent='❌ Input tidak valid.';return;}
+  try{
+    const r=Function('"use strict";return('+s+')')();
+    out.textContent=Number.isFinite(r)?r.toString():'❌ Hasil tidak valid.';
+  }catch(e){out.textContent='❌ '+e.message;}
+}
+
+/* ============ RANDOM ============ */
+function randomNumbers(){
+  const min=parseInt(document.getElementById('rndMin').value);
+  const max=parseInt(document.getElementById('rndMax').value);
+  const n=Math.min(100,Math.max(1,parseInt(document.getElementById('rndCount').value)||1));
+  if(isNaN(min)||isNaN(max)||max<=min){document.getElementById('rndOut').textContent='❌ Max harus > Min';return;}
+  const range=max-min+1;
+  const a=new Uint32Array(n);
+  crypto.getRandomValues(a);
+  document.getElementById('rndOut').textContent=Array.from(a,v=>min+(v%range)).join(', ');
+}
+
+/* ============ DICE ============ */
+function rollDice(){
+  const n=Math.min(10,Math.max(1,parseInt(document.getElementById('diceCount').value)||1));
+  const sides=parseInt(document.getElementById('diceSides').value);
+  const a=new Uint32Array(n);
+  crypto.getRandomValues(a);
+  const rolls=Array.from(a,v=>(v%sides)+1);
+  const total=rolls.reduce((s,v)=>s+v,0);
+  document.getElementById('diceOut').textContent=`🎲 ${rolls.join(' + ')} = ${total}`;
+}
+
+/* ============ COIN ============ */
+let coinH=0,coinT=0;
+function flipCoin(){
+  const a=new Uint32Array(1);
+  crypto.getRandomValues(a);
+  if(a[0]%2===0)coinH++;else coinT++;
+  document.getElementById('coinOut').textContent=a[0]%2===0?'🪙 HEADS!':'🪙 TAILS!';
+  document.getElementById('coinStats').textContent=`${coinH} × H | ${coinT} × T`;
+}
+
+/* ============ BMI ============ */
+function calcBMI(){
+  const h=parseFloat(document.getElementById('bmiH').value)/100;
+  const w=parseFloat(document.getElementById('bmiW').value);
+  const out=document.getElementById('bmiOut');
+  if(!h||!w||h<=0||w<=0){out.textContent='❌ Isi dengan benar.';return;}
+  const bmi=w/(h*h);
+  const kat=bmi<18.5?'Kurus':bmi<25?'Normal':bmi<30?'Gemuk':'Obesitas';
+  out.textContent=`BMI: ${bmi.toFixed(2)}\nKategori: ${kat}`;
+}
+
+/* ============ AGE ============ */
+function calcAge(){
+  const bd=document.getElementById('birthDate').value;
+  const out=document.getElementById('ageOut');
+  if(!bd){out.textContent='❌ Pilih tanggal.';return;}
+  const d=new Date(bd+'T00:00:00');
+  const n=new Date();
+  if(d>n){out.textContent='❌ Tanggal masa depan.';return;}
+  let y=n.getFullYear()-d.getFullYear();
+  let m=n.getMonth()-d.getMonth();
+  let day=n.getDate()-d.getDate();
+  if(day<0){m--;day+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+  if(m<0){y--;m+=12;}
+  const days=Math.floor((n-d)/86400000);
+  out.textContent=`${y} tahun, ${m} bulan, ${day} hari\nTotal: ${days.toLocaleString('id-ID')} hari`;
+}
+
+/* ============ TIP ============ */
+function calcTip(){
+  const bill=parseFloat(document.getElementById('tipBill').value)||0;
+  const pct=parseFloat(document.getElementById('tipPct').value)||0;
+  const split=Math.max(1,parseInt(document.getElementById('tipSplit').value)||1);
+  const tip=bill*pct/100;
+  const total=bill+tip;
+  const per=total/split;
+  document.getElementById('tipOut').textContent=
+    `Tip: Rp ${tip.toLocaleString('id-ID')}\nTotal: Rp ${total.toLocaleString('id-ID')}\nPer orang (${split}): Rp ${per.toLocaleString('id-ID')}`;
+}
+
+/* ============ CASE ============ */
+function convertCase(mode){
+  const t=document.getElementById('caseIn').value;
+  let r=t;
+  if(mode==='upper')r=t.toUpperCase();
+  else if(mode==='lower')r=t.toLowerCase();
+  else if(mode==='title')r=t.replace(/\w\S*/g,w=>w.charAt(0).toUpperCase()+w.substr(1).toLowerCase());
+  else if(mode==='sentence')r=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
+  else if(mode==='alt')r=t.split('').map((c,i)=>i%2?c.toUpperCase():c.toLowerCase()).join('');
+  else if(mode==='snake')r=t.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^\w_]/g,'');
+  else if(mode==='camel')r=t.trim().toLowerCase().replace(/\s+(\w)/g,(_,c)=>c.toUpperCase()).replace(/[^\w]/g,'');
+  document.getElementById('caseOut').textContent=r;
+}
+
+/* ============ WORD ============ */
+function countWords(){
+  const t=document.getElementById('wordIn').value;
+  const words=t.trim()?t.trim().split(/\s+/).length:0;
+  const chars=t.length;
+  const charsNoSp=t.replace(/\s/g,'').length;
+  const sentences=t.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const lines=t.split('\n').length;
+  const readTime=Math.ceil(words/200);
+  document.getElementById('wordOut').textContent=
+    `Kata: ${words}\nKarakter: ${chars}\nTanpa spasi: ${charsNoSp}\nKalimat: ${sentences}\nBaris: ${lines}\nBaca: ~${readTime} menit`;
+}
+
+/* ============ LOREM ============ */
+const loremWords='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+function genLorem(){
+  const n=Math.min(20,Math.max(1,parseInt(document.getElementById('loremCount').value)||1));
+  const paras=[];
+  for(let p=0;p<n;p++){
+    let s='';
+    const len=30+Math.floor(Math.random()*30);
+    for(let i=0;i<len;i++)s+=loremWords[Math.floor(Math.random()*loremWords.length)]+' ';
+    s=s.trim();
+    paras.push(s.charAt(0).toUpperCase()+s.slice(1)+'.');
+  }
+  document.getElementById('loremOut').textContent=paras.join('\n\n');
+}
+
+/* ============ MORSE ============ */
+const morseMap={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',' ':'/'};
+const morseRev=Object.fromEntries(Object.entries(morseMap).map(([k,v])=>[v,k]));
+function toMorse(){
+  const t=document.getElementById('morseIn').value.toUpperCase();
+  const r=t.split('').map(c=>morseMap[c]||'').filter(Boolean).join(' ');
+  document.getElementById('morseOut').textContent=r||'❌ Karakter tidak dikenal.';
+}
+function fromMorse(){
+  const t=document.getElementById('morseIn').value.trim().split(/\s+/).filter(Boolean);
+  const r=t.map(c=>morseRev[c]||'?').join('');
+  document.getElementById('morseOut').textContent=r||'❌ Morse tidak valid.';
+}
+
+/* ============ BASE64 ============ */
+function encodeB64(){
+  try{
+    const t=document.getElementById('b64In').value;
+    const bytes=new TextEncoder().encode(t);
+    let bin='';
+    bytes.forEach(b=>bin+=String.fromCharCode(b));
+    document.getElementById('b64Out').textContent=btoa(bin);
+  }catch(e){document.getElementById('b64Out').textContent='❌ '+e.message;}
+}
+function decodeB64(){
+  try{
+    const t=document.getElementById('b64In').value.trim();
+    const bin=atob(t);
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    document.getElementById('b64Out').textContent=new TextDecoder().decode(bytes);
+  }catch(e){document.getElementById('b64Out').textContent='❌ '+e.message;}
+}
+
+/* ============ HASH ============ */
+async function genHash(algo){
+  const t=document.getElementById('hashIn').value;
+  const out=document.getElementById('hashOut');
+  if(!t){out.textContent='❌ Masukkan teks.';return;}
+  if(!window.crypto||!crypto.subtle){out.textContent='❌ Browser tidak support WebCrypto.';return;}
+  try{
+    const buf=await crypto.subtle.digest(algo,new TextEncoder().encode(t));
+    const hash=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    out.textContent=algo+':\n'+hash;
+  }catch(e){out.textContent='❌ '+e.message;}
+}
+
+/* ============ JSON ============ */
+function formatJSON(){
+  try{const o=JSON.parse(document.getElementById('jsonIn').value);
+    document.getElementById('jsonOut').textContent=JSON.stringify(o,null,2);
+  }catch(e){document.getElementById('jsonOut').textContent='❌ '+e.message;}
+}
+function minifyJSON(){
+  try{const o=JSON.parse(document.getElementById('jsonIn').value);
+    document.getElementById('jsonOut').textContent=JSON.stringify(o);
+  }catch(e){document.getElementById('jsonOut').textContent='❌ '+e.message;}
+}
+function validateJSON(){
+  try{JSON.parse(document.getElementById('jsonIn').value);
+    document.getElementById('jsonOut').textContent='✅ JSON valid!';
+  }catch(e){document.getElementById('jsonOut').textContent='❌ '+e.message;}
+}
+
+/* ============ REVERSE ============ */
+function reverseText(){document.getElementById('revOut').textContent=document.getElementById('revIn').value.split('').reverse().join('');}
+function reverseWords(){document.getElementById('revOut').textContent=document.getElementById('revIn').value.split(/\s+/).reverse().join(' ');}
+
+/* ============ BINARY ============ */
+function convertBase(){
+  const v=document.getElementById('binIn').value.trim();
+  const from=parseInt(document.getElementById('binFrom').value);
+  const out=document.getElementById('binOut');
+  if(!v){out.textContent='Masukkan angka.';return;}
+  try{
+    const n=parseInt(v,from);
+    if(isNaN(n)){out.textContent='❌ Angka tidak valid untuk basis '+from;return;}
+    out.textContent=`Desimal: ${n}\nBiner: ${n.toString(2)}\nOktal: ${n.toString(8)}\nHex: ${n.toString(16).toUpperCase()}`;
+  }catch(e){out.textContent='❌ '+e.message;}
+}
+
+/* ============ STOPWATCH ============ */
+let swRun=false,swAccum=0,swStart=0,swTimer=null,swLapsArr=[];
+function startSW(){
+  if(swRun)return;
+  swRun=true;swStart=performance.now();
+  swTimer=setInterval(updateSW,30);updateSW();
+}
+function pauseSW(){
+  if(!swRun)return;
+  swAccum+=performance.now()-swStart;
+  swRun=false;clearInterval(swTimer);updateSW();
+}
+function resetSW(){
+  clearInterval(swTimer);swRun=false;swAccum=0;swLapsArr=[];
+  updateSW();document.getElementById('swLaps').textContent='Lap muncul di sini.';
+}
+function lapSW(){
+  const t=swAccum+(swRun?performance.now()-swStart:0);
+  if(t===0)return;
+  swLapsArr.push(t);
+  document.getElementById('swLaps').textContent=swLapsArr.map((l,i)=>`Lap ${i+1}: ${fmtSW(l)}`).join('\n');
+}
+function updateSW(){
+  const t=swAccum+(swRun?performance.now()-swStart:0);
+  document.getElementById('swDisplay').textContent=fmtSW(t);
+}
+function fmtSW(ms){
+  const m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,cs=Math.floor(ms/10)%100;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;
+}
+
+/* ============ COUNTDOWN ============ */
+let cdTimer=null,cdEndTime=0,cdPausedLeft=0,cdRunning=false;
+function getInputSec(){
+  const m=parseInt(document.getElementById('cdMin').value)||0;
+  const s=parseInt(document.getElementById('cdSec').value)||0;
+  return Math.max(0,m*60+s);
+}
+function refreshCDPreview(){
+  if(cdRunning||cdPausedLeft>0)return;
+  updateCDDisplay(getInputSec());
+}
+function updateCDDisplay(sec){
+  const m=Math.floor(sec/60),s=sec%60;
+  document.getElementById('cdDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function startCD(){
+  if(cdRunning)return;
+  let sec=cdPausedLeft>0?cdPausedLeft:getInputSec();
+  if(sec<=0){document.getElementById('cdDisplay').textContent='❌ Set waktu.';return;}
+  cdRunning=true;
+  cdEndTime=Date.now()+sec*1000;
+  cdTimer=setInterval(()=>{
+    const left=Math.max(0,Math.ceil((cdEndTime-Date.now())/1000));
+    updateCDDisplay(left);
+    if(left<=0){
+      clearInterval(cdTimer);cdRunning=false;cdPausedLeft=0;
+      try{
+        const ac=getAC();
+        if(ac){
+          const o=ac.createOscillator(),g=ac.createGain();
+          o.connect(g);g.connect(ac.destination);
+          o.frequency.value=880;o.type='sine';
+          g.gain.setValueAtTime(0.3,ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+1.5);
+          o.start();o.stop(ac.currentTime+1.5);
+        }
+      }catch(e){}
+      setTimeout(()=>alert('⏰ Waktu habis!'),100);
+    }
+  },100);
+}
+function pauseCD(){
+  if(!cdRunning)return;
+  cdPausedLeft=Math.max(0,Math.ceil((cdEndTime-Date.now())/1000));
+  clearInterval(cdTimer);cdRunning=false;
+}
+function resetCD(){
+  clearInterval(cdTimer);cdRunning=false;cdPausedLeft=0;
+  updateCDDisplay(getInputSec());
+}
+
+/* ============ POMODORO ============ */
+let pomoPhase='focus',pomoLeft=1500,pomoRun=false,pomoTimer=null,pomoCycle=0;
+function startPomo(){
+  if(pomoRun)return;
+  pomoRun=true;
+  pomoTimer=setInterval(()=>{
+    if(pomoLeft<=0){
+      if(pomoPhase==='focus'){
+        pomoCycle++;
+        pomoPhase=pomoCycle%4===0?'long':'break';
+        pomoLeft=pomoPhase==='long'?900:300;
+      }else{pomoPhase='focus';pomoLeft=1500;}
+      updatePomo();
+      try{alert(pomoPhase==='focus'?'☕ Waktunya fokus!':'🎉 Istirahat!');}catch(e){}
+    }else{pomoLeft--;updatePomo();}
+  },1000);
+  updatePomo();
+}
+function pausePomo(){pomoRun=false;clearInterval(pomoTimer);}
+function resetPomo(){pomoRun=false;clearInterval(pomoTimer);pomoPhase='focus';pomoLeft=1500;pomoCycle=0;updatePomo();}
+function updatePomo(){
+  const m=Math.floor(pomoLeft/60),s=pomoLeft%60;
+  const labels={focus:'FOKUS',break:'ISTIRAHAT',long:'ISTIRAHAT PANJANG'};
+  document.getElementById('pomoPhase').textContent=labels[pomoPhase]+' '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('pomoDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+/* ============ QR ============ */
+function genQR(){
+  const v=document.getElementById('qrIn').value.trim();
+  const out=document.getElementById('qrOut');
+  if(!v){out.textContent='❌ Masukkan teks/URL.';return;}
+  out.innerHTML='<div style="padding:20px;color:#7a7268">⏳ Memuat QR...</div>';
+  const apis=[
+    u=>'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(u),
+    u=>'https://quickchart.io/qr?size=220&text='+encodeURIComponent(u),
+    u=>'https://chart.googleapis.com/chart?chs=220x220&cht=qr&chl='+encodeURIComponent(u)
+  ];
+  let idx=0;
+  function tryNext(){
+    if(idx>=apis.length){
+      out.innerHTML='<div style="padding:20px;color:#c8102e;font-weight:700">❌ Gagal memuat QR. Cek koneksi.</div>';
+      return;
+    }
+    const img=new Image();
+    img.style.maxWidth='100%';
+    img.style.border='2px solid #141414';
+    img.onload=()=>{out.innerHTML='';out.appendChild(img);};
+    img.onerror=()=>{idx++;tryNext();};
+    img.src=apis[idx](v);
+  }
+  tryNext();
+}
+
+/* ============ PASSWORD ============ */
+function genPassword(){
+  const len=parseInt(document.getElementById('pwLen').value);
+  let chars='';
+  if(document.getElementById('pwUpper').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(document.getElementById('pwLower').checked)chars+='abcdefghijklmnopqrstuvwxyz';
+  if(document.getElementById('pwNum').checked)chars+='0123456789';
+  if(document.getElementById('pwSym').checked)chars+='!@#$%^&*()-_=+[]{};:,.<>?';
+  const out=document.getElementById('pwOut');
+  if(!chars){out.textContent='❌ Pilih minimal 1 jenis.';return;}
+  const a=new Uint32Array(len);
+  crypto.getRandomValues(a);
+  const pw=Array.from(a,v=>chars[v%chars.length]).join('');
+  out.textContent=pw;
+  let score=0;
+  if(len>=12)score++;if(len>=16)score++;
+  if(/[A-Z]/.test(pw))score++;if(/[a-z]/.test(pw))score++;
+  if(/\d/.test(pw))score++;if(/[^A-Za-z0-9]/.test(pw))score++;
+  const str=['Sangat Lemah','Lemah','Sedang','Kuat','Sangat Kuat','Super Kuat'][score]||'?';
+  document.getElementById('pwStrength').textContent='Strength: '+str;
+}
+
+/* ============ CONVERTER ============ */
+const unitMap={
+  length:{m:1,km:1000,cm:0.01,mm:0.001,mi:1609.344,yd:0.9144,ft:0.3048,in:0.0254},
+  weight:{kg:1,g:0.001,mg:0.000001,lb:0.453592,oz:0.0283495,ton:1000},
+  temp:{'°C':1,'°F':1,'°K':1},
+  area:{'m²':1,'km²':1e6,'cm²':0.0001,'ha':10000,'acre':4046.86},
+  volume:{L:1,mL:0.001,'m³':1000,gal:3.78541,qt:0.946353,pt:0.473176},
+  speed:{'m/s':1,'km/h':0.277778,mph:0.44704,kn:0.514444},
+  data:{B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
+  time:{s:1,ms:0.001,min:60,h:3600,d:86400,wk:604800}
+};
+function fillConvUnits(){
+  const t=document.getElementById('convType').value;
+  const keys=Object.keys(unitMap[t]);
+  const from=document.getElementById('convFrom');
+  const to=document.getElementById('convTo');
+  from.innerHTML=keys.map(k=>`<option>${k}</option>`).join('');
+  to.innerHTML=keys.map(k=>`<option>${k}</option>`).join('');
+  if(keys[1])to.value=keys[1];
+}
+function doConvert(){
+  const t=document.getElementById('convType').value;
+  const v=parseFloat(document.getElementById('convIn').value);
+  const from=document.getElementById('convFrom').value;
+  const to=document.getElementById('convTo').value;
+  const out=document.getElementById('convResult');
+  if(isNaN(v)){out.value='—';return;}
+  if(t==='temp'){
+    let c=from==='°C'?v:from==='°F'?(v-32)*5/9:v-273.15;
+    let r=to==='°C'?c:to==='°F'?c*9/5+32:c+273.15;
+    out.value=parseFloat(r.toPrecision(8)).toString();
+  }else{
+    const r=v*unitMap[t][from]/unitMap[t][to];
+    out.value=parseFloat(r.toPrecision(10)).toString();
+  }
+}
+
+/* ============ NOTES ============ */
+let noteTimer=null;
+function autoSaveNote(){
+  clearTimeout(noteTimer);
+  noteTimer=setTimeout(()=>saveNoteNow(true),600);
+}
+function saveNoteNow(auto){
+  const v=document.getElementById('noteIn').value;
+  try{
+    localStorage.setItem('riszz_note',v);
+    const s=document.getElementById('noteStatus');
+    s.textContent=auto?'✓ Auto-tersimpan':'✓ Tersimpan';
+    s.style.color='#4a7c59';
+    setTimeout(()=>{s.textContent='Tersimpan lokal.';s.style.color='';},1500);
+  }catch(e){document.getElementById('noteStatus').textContent='❌ Gagal simpan';}
+}
+function loadNote(){
+  try{document.getElementById('noteIn').value=localStorage.getItem('riszz_note')||'';}catch(e){}
+}
+function clearNoteNow(){
+  if(!confirm('Hapus catatan?'))return;
+  try{localStorage.removeItem('riszz_note');}catch(e){}
+  document.getElementById('noteIn').value='';
+  document.getElementById('noteStatus').textContent='Catatan dihapus.';
+}
+
+/* ============ TODO ============ */
+function getTodos(){try{return JSON.parse(localStorage.getItem('riszz_todos')||'[]');}catch(e){return [];}}
+function setTodos(a){try{localStorage.setItem('riszz_todos',JSON.stringify(a));}catch(e){}}
+function renderTodos(){
+  const list=document.getElementById('todoList');
+  const todos=getTodos();
+  list.innerHTML='';
+  if(!todos.length){list.innerHTML='<li style="justify-content:center;color:#7a7268">Belum ada tugas.</li>';return;}
+  todos.forEach((t,i)=>{
+    const li=document.createElement('li');
+    if(t.done)li.className='done';
+    li.innerHTML=`<input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${i})"><span>${escapeHtml(t.text)}</span><button onclick="delTodo(${i})">✕</button>`;
+    list.appendChild(li);
+  });
+}
+function addTodo(){
+  const v=document.getElementById('todoIn').value.trim();
+  if(!v)return;
+  const a=getTodos();a.push({text:v,done:false});setTodos(a);
+  document.getElementById('todoIn').value='';renderTodos();
+}
+function toggleTodo(i){const a=getTodos();if(a[i]){a[i].done=!a[i].done;setTodos(a);renderTodos();}}
+function delTodo(i){const a=getTodos();a.splice(i,1);setTodos(a);renderTodos();}
+function clearTodos(){if(!confirm('Hapus semua?'))return;setTodos([]);renderTodos();}
+
+/* ============ COLOR ============ */
+function updateColor(){
+  const hex=document.getElementById('colPick').value;
+  const r=parseInt(hex.slice(1,3),16);
+  const g=parseInt(hex.slice(3,5),16);
+  const b=parseInt(hex.slice(5,7),16);
+  const [h,s,l]=rgbToHsl(r,g,b);
+  const [cr,cg,cb]=hslToRgb((h+180)%360,s,l);
+  const comp='#'+[cr,cg,cb].map(x=>x.toString(16).padStart(2,'0')).join('');
+  document.getElementById('colSwatch').style.background=hex;
+  document.getElementById('colInfo').textContent=
+    `HEX: ${hex.toUpperCase()}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${h}, ${s}%, ${l}%)`;
+  const el=document.getElementById('colComp');
+  el.textContent=comp.toUpperCase();
+  el.style.color=comp;
+}
+
+/* ============ GRADIENT ============ */
+function updateGradient(){
+  const c1=document.getElementById('grad1').value;
+  const c2=document.getElementById('grad2').value;
+  const angle=document.getElementById('gradAngle').value;
+  const css=`linear-gradient(${angle}deg, ${c1}, ${c2})`;
+  document.getElementById('gradPreview').style.background=css;
+  document.getElementById('gradCSS').textContent='background: '+css+';';
+}
+
+/* ============ DEVICE ============ */
+async function showDevice(){
+  const out=document.getElementById('devOut');
+  const ua=navigator.userAgent;
+  let browser='Unknown';
+  if(/Edg\//.test(ua))browser='Microsoft Edge';
+  else if(/OPR\//.test(ua))browser='Opera';
+  else if(/Chrome\//.test(ua))browser='Chrome';
+  else if(/Firefox\//.test(ua))browser='Firefox';
+  else if(/Safari\//.test(ua))browser='Safari';
+  let os='Unknown';
+  if(/Windows NT 10/.test(ua))os='Windows 10/11';
+  else if(/Windows NT/.test(ua))os='Windows';
+  else if(/Mac OS X/.test(ua))os='macOS';
+  else if(/Android/.test(ua))os='Android';
+  else if(/iPhone|iPad|iPod/.test(ua))os='iOS';
+  else if(/Linux/.test(ua))os='Linux';
+  let battery='—';
+  try{
+    if(navigator.getBattery){
+      const b=await navigator.getBattery();
+      battery=`${Math.round(b.level*100)}%${b.charging?' (charging)':''}`;
+    }
+  }catch(e){battery='(tidak tersedia)';}
+  let conn='—';
+  try{
+    if(navigator.connection){
+      conn=`${navigator.connection.effectiveType||'?'} (${navigator.connection.downlink||'?'} Mbps)`;
+    }
+  }catch(e){}
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'—';
+  out.textContent=
+`OS: ${os}
+Browser: ${browser}
+Platform: ${navigator.platform||'—'}
+Bahasa: ${navigator.language}
+Online: ${navigator.onLine?'Ya':'Tidak'}
+Secure: ${isSecure()?'Ya':'Tidak'}
+Layar: ${screen.width}×${screen.height}
+Viewport: ${window.innerWidth}×${window.innerHeight}
+Pixel Ratio: ${window.devicePixelRatio}
+CPU Cores: ${navigator.hardwareConcurrency||'—'}
+Baterai: ${battery}
+Koneksi: ${conn}
+Timezone: ${tz}
+Cookies: ${navigator.cookieEnabled?'Aktif':'Nonaktif'}
+Touch: ${('ontouchstart' in window)?'Ya':'Tidak'}`;
+}
+
+/* ============ FLASH ============ */
+let flashStream=null;
+async function toggleFlash(){
+  const status=document.getElementById('flashStatus');
+  if(flashStream){
+    flashStream.getTracks().forEach(t=>t.stop());
+    flashStream=null;
+    status.textContent='Senter dimatikan.';
+    return;
+  }
+  if(!isSecure()){status.textContent='❌ Butuh HTTPS/localhost.';return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='❌ Tidak didukung.';return;}
+  try{
+    flashStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});
+    const track=flashStream.getVideoTracks()[0];
+    const caps=track.getCapabilities?track.getCapabilities():{};
+    if(caps.torch){
+      await track.applyConstraints({advanced:[{torch:true}]});
+      status.textContent='✅ Senter aktif.';
+    }else{
+      status.textContent='❌ Torch tidak didukung device.';
+      flashStream.getTracks().forEach(t=>t.stop());
+      flashStream=null;
+    }
+  }catch(e){status.textContent='❌ '+e.message;}
+}
+function stopFlash(){
+  if(flashStream){flashStream.getTracks().forEach(t=>t.stop());flashStream=null;}
+  document.getElementById('flashStatus').textContent='Senter dihentikan.';
+}
+
+/* ============ VOICE ============ */
+let voiceRec=null,voiceChunks=[],voiceTimerInt=null,voiceStart=0;
+async function startVoice(){
+  const status=document.getElementById('voiceStatus');
+  if(voiceRec&&voiceRec.state==='recording'){status.textContent='⚠️ Sedang merekam.';return;}
+  if(!isSecure()){status.textContent='❌ Butuh HTTPS/localhost.';return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='❌ Tidak didukung.';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    voiceRec=new MediaRecorder(stream);
+    voiceChunks=[];voiceStart=Date.now();
+    document.getElementById('voiceTimer').textContent='00:00';
+    voiceTimerInt=setInterval(()=>{
+      const s=Math.floor((Date.now()-voiceStart)/1000);
+      document.getElementById('voiceTimer').textContent=
+        `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    },250);
+    voiceRec.ondataavailable=e=>{if(e.data.size>0)voiceChunks.push(e.data);};
+    voiceRec.onstop=()=>{
+      clearInterval(voiceTimerInt);
+      const blob=new Blob(voiceChunks,{type:'audio/webm'});
+      const url=URL.createObjectURL(blob);
+      const play=document.getElementById('voicePlayback');
+      play.src=url;play.style.display='block';
+      const dl=document.getElementById('voiceDownload');
+      dl.href=url;dl.download='voice-'+Date.now()+'.webm';dl.style.display='inline-block';
+      stream.getTracks().forEach(t=>t.stop());
+      status.textContent='✅ Selesai. Bisa diputar atau download.';
+    };
+    voiceRec.start();
+    status.textContent='🔴 Merekam... tekan STOP.';
+    document.getElementById('voiceRecBtn').disabled=true;
+  }catch(e){status.textContent='❌ '+e.message;}
+}
+function stopVoice(){
+  if(voiceRec&&voiceRec.state!=='inactive')voiceRec.stop();
+  document.getElementById('voiceRecBtn').disabled=false;
+}
+
+/* ============ SCREEN ============ */
+let screenRec=null,screenChunks=[];
+async function startScreen(){
+  const status=document.getElementById('screenStatus');
+  if(!isSecure()){status.textContent='❌ Butuh HTTPS/localhost.';return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){status.textContent='❌ Tidak didukung.';return;}
+  try{
+    const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    screenRec=new MediaRecorder(stream);
+    screenChunks=[];
+    screenRec.ondataavailable=e=>{if(e.data.size>0)screenChunks.push(e.data);};
+    screenRec.onstop=()=>{
+      const blob=new Blob(screenChunks,{type:'video/webm'});
+      const url=URL.createObjectURL(blob);
+      const prev=document.getElementById('screenPreview');
+      prev.src=url;prev.style.display='block';
+      const dl=document.getElementById('screenDownload');
+      dl.href=url;dl.download='screen-'+Date.now()+'.webm';dl.style.display='inline-block';
+      stream.getTracks().forEach(t=>t.stop());
+      status.textContent='✅ Selesai.';
+    };
+    screenRec.start();
+    status.textContent='🔴 Merekam layar... tekan STOP.';
+  }catch(e){status.textContent='❌ '+e.message;}
+}
+function stopScreen(){
+  if(screenRec&&screenRec.state!=='inactive')screenRec.stop();
+}
+
+/* ============ IMG B64 ============ */
+function convertImgB64(){
+  const f=document.getElementById('imgFile').files[0];
+  const prev=document.getElementById('imgPreview');
+  const out=document.getElementById('imgB64Out');
+  if(!f){prev.innerHTML='';out.value='';return;}
+  const r=new FileReader();
+  r.onload=e=>{
+    out.value=e.target.result;
+    prev.innerHTML=`<img src="${e.target.result}" style="max-width:100%;max-height:180px;border:2px solid #141414">`;
+  };
+  r.readAsDataURL(f);
+}
+
+/* ============ TERMINAL ============ */
+function runTerm(){
+  const inp=document.getElementById('termIn');
+  const cmd=inp.value.trim();
+  if(!cmd)return;
+  const out=document.getElementById('termOut');
+  let resp='';
+  const c=cmd.toLowerCase();
+  if(c==='help')resp='Perintah: HELP, STATUS, DATE, TIME, ECHO, RANDOM, CLEAR, WHOAMI, LS, PING, ABOUT';
+  else if(c==='status')resp=`Sistem: ONLINE\nCPU: ${navigator.hardwareConcurrency||'?'} cores\nMode: MANGA EDITION v3.1\nSecure: ${isSecure()?'YES':'NO'}`;
+  else if(c==='date')resp=new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  else if(c==='time')resp=new Date().toLocaleTimeString('id-ID');
+  else if(c.startsWith('echo '))resp=cmd.slice(5);
+  else if(c==='random'){const a=new Uint32Array(1);crypto.getRandomValues(a);resp=(a[0]%1000)+1;}
+  else if(c==='whoami')resp='user@riszz-manga';
+  else if(c==='ls')resp='tools/  panels/  terminal/  system.log  README.md';
+  else if(c==='ping')resp='PING riszz.local: 8ms, 9ms, 7ms — OK';
+  else if(c==='about')resp='AI RISZZ TOOLS v3.1 — Manga Edition';
+  else if(c==='clear'){out.textContent='> _';inp.value='';return;}
+  else resp='Perintah tidak dikenal: '+cmd+'\nKetik HELP untuk bantuan.';
+  out.textContent+='\n> '+cmd+'\n'+resp+'\n\n> _';
+  out.scrollTop=out.scrollHeight;
+  inp.value='';
+}
+
+/* ============ INIT ============ */
+document.addEventListener('DOMContentLoaded',()=>{
+  try{updateColor();}catch(e){}
+  try{updateGradient();}catch(e){}
+  try{updatePomo();}catch(e){}
+  try{refreshCDPreview();}catch(e){}
+  try{renderTodos();}catch(e){}
+  try{renderTweet();}catch(e){}
+  console.log('%c AI RISZZ TOOLS v3.1 — MANGA EDITION ','background:#141414;color:#f2ebd9;font-size:16px;padding:6px 12px;font-family:Georgia');
+});
+</script>
+</body>
+</html>
